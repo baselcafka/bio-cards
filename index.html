@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#FFFCF5">
-<title>نور محمد — فلاش كارد Carbohydrate Metabolism</title>
+<meta name="theme-color" content="#FFF6F8">
+<title>نور محمد — فلاش كارد Biochemistry</title>
 <style>
 :root{
   --bg:#FFF6F8;--ink:#3F111D;--muted:#8B6B75;--line:#F4DAE2;
@@ -75,53 +75,89 @@ h1{font-size:18.5px;margin:0 0 3px;letter-spacing:0;color:#fff;line-height:1.4}
 .note b{color:var(--maroon)}
 .count{font-size:12px;color:var(--muted);text-align:center;margin:0 0 8px}
 bdi,.num{unicode-bidi:isolate}
+
+/* home tiles */
+.tiles{display:grid;grid-template-columns:1fr;gap:12px;margin:0 0 6px}
+.tile{display:block;width:100%;text-align:right;font:inherit;cursor:pointer;
+  background:#fff;border:1.5px solid var(--line);border-radius:22px;padding:18px 16px;
+  box-shadow:0 8px 24px rgba(122,31,53,.10);min-height:112px;
+  transition:transform .08s ease,box-shadow .2s ease}
+.tile:active{transform:scale(.985)}
+.tile .tName{display:inline-block;font-size:12px;font-weight:800;color:#fff;background:var(--maroon);
+  padding:5px 12px;border-radius:99px;margin:0 0 8px}
+.tile .tTitle{font-size:17px;font-weight:800;color:#33101A;line-height:1.4;margin:0 0 4px}
+.tile .tSub{font-size:12px;color:var(--muted);direction:ltr;text-align:right;margin:0 0 10px}
+.tile .tMeta{display:flex;align-items:center;gap:8px;font-size:12.5px;font-weight:800;color:var(--maroon)}
+.tile .tMeta .spacer{flex:1}
+.tile .tBar{height:8px;border-radius:99px;background:#F7DFE7;overflow:hidden;margin:8px 0 0}
+.tile .tBar i{display:block;height:100%;width:0%;border-radius:99px;
+  background:linear-gradient(90deg,#E0638C,#F49BB8)}
+.tile.go{border-color:#F0C9D6}
+.backbtn{display:inline-flex;align-items:center;gap:6px;font:inherit;font-size:13.5px;font-weight:800;
+  color:var(--maroon);background:#fff;border:1.5px solid #F0C9D6;border-radius:14px;
+  padding:10px 16px;min-height:44px;cursor:pointer;margin:0 0 12px}
+.hidden{display:none!important}
 </style>
 </head>
 <body>
 <div class="wrap">
+
   <header class="head">
     <div class="brand">نور محمد</div>
-    <h1>فلاش كارد — Carbohydrate Metabolism</h1>
-    <p class="sub">Biochemistry · Part 5 · General — 11 slides</p>
+    <h1 id="hTitle">فلاش كارد — Biochemistry</h1>
+    <p class="sub" id="hSub">Carbohydrate Metabolism · General</p>
   </header>
 
-  <div class="stats"><span id="statTxt">0 / 0</span><span class="spacer"></span><span id="statPct">0%</span></div>
-  <div class="bar"><i id="barFill"></i></div>
+  <!-- ============ HOME ============ -->
+  <div id="home">
+    <p class="count">اختار الملف اللي عايز تراجعه</p>
+    <div class="tiles" id="tiles"></div>
+    <p class="note">كل ملف له كروته وأقسامه، وتقدمك في كل ملف محفوظ لوحده.<br><b>نور محمد</b></p>
+  </div>
 
-  <div class="chips" id="chips"></div>
+  <!-- ============ DECK ============ -->
+  <div id="deck" class="hidden">
+    <button class="backbtn" id="btnBack" type="button">رجوع للملفات</button>
 
-  <div class="stage" id="stage">
-    <div class="card" id="card">
-      <div class="face front">
-        <div class="tag" id="tagF">—</div>
-        <div class="q" id="qTxt"></div>
-        <div class="hint">اضغط الكارت تشوف الإجابة</div>
-      </div>
-      <div class="face back">
-        <div class="a" id="aTxt"></div>
-        <div class="ar" id="arTxt"></div>
-        <div class="pg" id="pgTxt"></div>
+    <div class="stats"><span id="statTxt">0 / 0</span><span class="spacer"></span><span id="statPct">0%</span></div>
+    <div class="bar"><i id="barFill"></i></div>
+
+    <div class="chips" id="chips"></div>
+
+    <div class="stage" id="stage">
+      <div class="card" id="card">
+        <div class="face front">
+          <div class="tag" id="tagF">—</div>
+          <div class="q" id="qTxt"></div>
+          <div class="hint">اضغط الكارت تشوف الإجابة</div>
+        </div>
+        <div class="face back">
+          <div class="a" id="aTxt"></div>
+          <div class="ar" id="arTxt"></div>
+          <div class="pg" id="pgTxt"></div>
+        </div>
       </div>
     </div>
+
+    <p class="count" id="countTxt"></p>
+
+    <div class="acts" id="markActs">
+      <button class="btn know" id="btnKnow" type="button">عرفتها ✓</button>
+      <button class="btn later" id="btnLater" type="button">لسه ↻</button>
+    </div>
+
+    <div class="tools" id="toolsRow">
+      <button class="btn ghost" id="btnShuffle" type="button">خلط الكروت</button>
+      <button class="btn ghost" id="btnRetry" type="button">اللي مش عارفها</button>
+      <button class="btn ghost" id="btnReset" type="button">مسح التقدم</button>
+    </div>
+
+    <p class="note" id="deckNote"></p>
   </div>
 
-  <p class="count" id="countTxt"></p>
-
-  <div class="acts" id="markActs">
-    <button class="btn know" id="btnKnow" type="button">عرفتها ✓</button>
-    <button class="btn later" id="btnLater" type="button">لسه ↻</button>
-  </div>
-
-  <div class="tools" id="toolsRow">
-    <button class="btn ghost" id="btnShuffle" type="button">خلط الكروت</button>
-    <button class="btn ghost" id="btnRetry" type="button">اللي مش عارفها</button>
-    <button class="btn ghost" id="btnReset" type="button">مسح التقدم</button>
-  </div>
-
-  <p class="note">كل الكروت مأخوذة من ملف المحاضرة فقط — Biochemistry, Carbohydrate Metabolism, Part 5 (General).<br>رقم الصفحة مكتوب على ضهر كل كارت.<br><b>نور محمد</b></p>
 </div>
 <script>
-var SECTIONS=[
+var P5_SECTIONS=[
  {id:"dig",name:"هضم الكربوهيدرات",pg:"٢"},
  {id:"abs",name:"امتصاص السكريات",pg:"٣"},
  {id:"gly",name:"تحلل السكر — الأساسيات",pg:"٤"},
@@ -132,7 +168,7 @@ var SECTIONS=[
  {id:"ctl",name:"التحكم في تحلل السكر",pg:"١٠"},
  {id:"pyr",name:"أكسدة البيروفات",pg:"١١"}
 ];
-var CARDS=[
+var P5_CARDS=[
 {s:"dig",p:"2",q:"Which enzyme digests starch in the mouth, and what is it also called?",a:"Salivary amylase, also called ptyalin.",ar:"إنزيم الأميليز اللعابي هو اللي يبدأ هضم النشا في الفم."},
 {s:"dig",p:"2",q:"Which bond does salivary amylase hydrolyze?",a:"The α-1,4-glycosidic linkages.",ar:"الرابط اللي بيوصل وحدات الجلوكوز في النشا والجليكوجين."},
 {s:"dig",p:"2",q:"Why does salivary amylase act for only 2-3 minutes in the stomach?",a:"Because the pH of the stomach is unsuitable (pH is 1-2). It acts only at the pH of saliva (6.8).",ar:"حمض المعدة بيوقف شغل الإنزيم بسرعة."},
@@ -194,51 +230,171 @@ var CARDS=[
 {s:"pyr",p:"11",q:"What are the allosteric inhibitors of pyruvate dehydrogenase?",a:"Acetyl-CoA, ATP and NADH, the products of oxidation of pyruvic acid.",ar:"نواتج التفاعل نفسه بتوقف الإنزيم."},
 {s:"pyr",p:"11",q:"How does covalent modification regulate the pyruvate dehydrogenase complex?",a:"The phosphorylated complex is inactive until a specific phosphatase activated by insulin removes the phosphate group from the serine residue (dephosphorylation).",ar:"الفوسفات بيوقفه، والأنسولين بيشيله فيرجع يشتغل."}
 ];
+var P6_SECTIONS=[
+ {id:"imp",name:"أهمية دورة كريبس",pg:"2"},
+ {id:"ana",name:"الدور الأنابوليك",pg:"2"},
+ {id:"stp",name:"خطوات الدورة والإنزيمات",pg:"3"},
+ {id:"inh",name:"مثبطات الدورة",pg:"4"},
+ {id:"reg",name:"التحكم في الدورة",pg:"4"},
+ {id:"atp",name:"إنتاج الطاقة (ATP)",pg:"4–5"}
+];
+var P6_CARDS=[
+{s:"imp",p:"2",q:"What are the other names of the Krebs cycle?",a:"Tricarboxylic acid cycle (TCA) and citric acid cycle. It is the catabolism of acetyl-CoA and the mitochondrial pathway of glucose oxidation.",ar:"الاسم التالت للدورة هو دورة الحمض الستريكي، وهي مسار أكسدة الجلوكوز جوه الميتوكوندريا."},
+{s:"imp",p:"2",q:"Where are most enzymes of the Krebs cycle found?",a:"In soluble form in the mitochondrial matrix, and the cycle is active in all cells that possess mitochondria.",ar:"معظم إنزيماتها ذايبة في الميتوكوندريا نفسها."},
+{s:"imp",p:"2",q:"How does pyruvate reach the inside of the mitochondrion?",a:"It is transported via special pyruvate transporters that facilitate its passage through the mitochondrial membrane.",ar:"فيه نواقل مخصصة للبيروفات بتنقله جوه الميتوكوندريا."},
+{s:"imp",p:"2",q:"What happens to pyruvate in the presence of oxygen?",a:"It enters the mitochondria to be oxidized into CO2 and H2O.",ar:"في وجود الأكسجين البيروفات بيتأكسد لثاني أكسيد كربون وماء."},
+{s:"imp",p:"2",q:"What are the four importances of the citric acid cycle?",a:"1) Production of energy. 2) Final common pathway for carbohydrates, lipids and proteins. 3) It connects their metabolism. 4) It plays a role in both oxidation (catabolic) and synthetic (anabolic) processes.",ar:"طاقة، مسار مشترك، ربط التمثيل الغذائي، ودور هدم وبناء مع بعض."},
+{s:"imp",p:"2",q:"What does it mean that the TCA cycle is amphibolic?",a:"It plays a role in both oxidation (catabolic) and synthetic (anabolic) processes.",ar:"يعني بتعمل هدم وبناء في نفس الوقت."},
+{s:"ana",p:"2",q:"How does the cycle take part in biosynthesis and degradation of amino acids?",a:"By transamination: oxaloacetate to aspartate, alpha-ketoglutarate to glutamate, and alanine to pyruvate.",ar:"عن طريق نقل الأمين: أوكسالوأسيتات لأسبارتات، وألفا كيتوجلوتارات لجلوتامات."},
+{s:"ana",p:"2",q:"How does the cycle supply fatty acid biosynthesis?",a:"Citrate is converted to acetyl-CoA by ATP-citrate lyase, then acetyl-CoA is used for fatty acid synthesis.",ar:"السترات بيتحول لأسيتيل كوإيه وبعدين لدهون."},
+{s:"ana",p:"2",q:"What is the role of the cycle in gluconeogenesis?",a:"Phosphoenolpyruvate is converted to glucose (gluconeogenesis).",ar:"فوسفوإينول بيروفات بيطلع منه جلوكوز."},
+{s:"ana",p:"2",q:"What is the role of the cycle in hemoglobin biosynthesis?",a:"It supplies the body with active succinate which is used for hemoglobin biosynthesis.",ar:"بتوفر السكسينات الفعال اللي بيدخل في تصنيع الهيموجلوبين."},
+{s:"stp",p:"3",q:"Which reaction does citrate synthase catalyze?",a:"Acetyl-CoA + oxaloacetate + H2O gives citrate + CoA-SH.",ar:"أول خطوة: أسيتيل كوإيه مع أوكسالوأسيتات يطلعوا سترات."},
+{s:"stp",p:"3",q:"Which enzyme converts citrate to isocitrate, and through which intermediate?",a:"Aconitase, which needs Fe2+: citrate gives cis-aconitate, which gives isocitrate.",ar:"الإنزيم aconitase محتاج حديد، وبيمر بمرحلة cis-aconitate."},
+{s:"stp",p:"3",q:"Which enzyme produces the first CO2 of the cycle?",a:"Isocitrate dehydrogenase: isocitrate gives oxalosuccinate, which gives alpha-ketoglutarate + CO2, with NAD+ reduced to NADH + H+.",ar:"أول جزيء ثاني أكسيد كربون بيطلع من إنزيم isocitrate dehydrogenase."},
+{s:"stp",p:"3",q:"Which enzyme produces the second CO2 of the cycle?",a:"The alpha-ketoglutarate dehydrogenase complex: alpha-ketoglutarate + CoA-SH gives succinyl-CoA + CO2, with NAD+ reduced to NADH + H+. This is oxidative decarboxylation.",ar:"تاني جزيء CO2 بيطلع من مركب إنزيم ألفا كيتوجلوتارات ديهيدروجيناز."},
+{s:"stp",p:"3",q:"Which enzyme converts succinyl-CoA to succinate, and what energy is produced?",a:"Succinate thiokinase: succinyl-CoA gives succinate, with ADP + Pi giving ATP and Mg2+ as cofactor; CoA-SH is released.",ar:"هنا بيتصنع ATP على مستوى التفاعل نفسه (phosphorylation at substrate level)."},
+{s:"stp",p:"3",q:"Which enzyme converts succinate to fumarate?",a:"Succinate dehydrogenase: succinate gives fumarate, with FAD reduced to FADH2.",ar:"الإنزيم الوحيد في الدورة اللي بينتج FADH2 مش NADH."},
+{s:"stp",p:"3",q:"Which enzyme hydrates fumarate?",a:"Fumarase: fumarate + H2O gives L-malate.",ar:"الإنزيم ده بيضيف ماء على الفيومارات."},
+{s:"stp",p:"3",q:"Which enzyme regenerates oxaloacetate?",a:"Malate dehydrogenase: malate gives oxaloacetate, with NAD+ reduced to NADH + H+.",ar:"آخر خطوة بترجع الأوكسالوأسيتات تاني عشان الدورة تلف."},
+{s:"stp",p:"3",q:"Which three enzymes of the cycle produce NADH?",a:"Isocitrate dehydrogenase, alpha-ketoglutarate dehydrogenase and malate dehydrogenase.",ar:"تلات إنزيمات بس في الدورة بينتجوا NADH."},
+{s:"inh",p:"4",q:"Which inhibitor blocks aconitase, and what accumulates?",a:"Fluoroacetate inhibits aconitase and causes accumulation of citric acid.",ar:"الفلوروأسيتبت بيوقف aconitase فالسترات بتتراكم."},
+{s:"inh",p:"4",q:"What does arsenite inhibit?",a:"It inhibits oxidative decarboxylation of alpha-ketoglutarate dehydrogenase.",ar:"الأرسينيت بيوقف خطوة أكسدة ألفا كيتوجلوتارات."},
+{s:"inh",p:"4",q:"How does malonic acid inhibit the cycle?",a:"It acts as a competitive inhibitor for succinic acid dehydrogenase; it competes with succinic acid for the active site of the enzyme.",ar:"بينافس السكسينات على مكانه في الإنزيم."},
+{s:"reg",p:"4",q:"What controls the citric acid cycle in general?",a:"The cycle is controlled by the energy state of the cell.",ar:"التحكم كله مبني على حالة الطاقة في الخلية."},
+{s:"reg",p:"4",q:"What are the three sites of control of the citric acid cycle?",a:"Citrate synthase, isocitrate dehydrogenase and alpha-ketoglutarate dehydrogenase.",ar:"تلات نقاط بس هي اللي بيتحكم فيها."},
+{s:"reg",p:"4",q:"How is citrate synthase regulated?",a:"ATP is an allosteric inhibitor of citrate synthase.",ar:"الـATP بيوقف إنزيم السترات سينثيز."},
+{s:"reg",p:"4",q:"How is isocitrate dehydrogenase regulated?",a:"NADH and ATP are allosteric inhibitors, while ADP is an allosteric stimulator.",ar:"NADH وATP بيوقفوه، والـADP بينشطه."},
+{s:"reg",p:"4",q:"How is alpha-ketoglutarate dehydrogenase regulated?",a:"It is inhibited by the end products succinyl-CoA and NADH.",ar:"بيتثبط بنواتج التفاعل نفسه."},
+{s:"atp",p:"4",q:"How much ATP comes from reaction 4, isocitrate dehydrogenase?",a:"3 ATP, from respiratory chain oxidation of NADH.",ar:"تلات ATP من أكسدة الـNADH في سلسلة التنفس."},
+{s:"atp",p:"4",q:"How much ATP comes from reaction 6, alpha-ketoglutarate dehydrogenase?",a:"3 ATP, from respiratory chain oxidation of NADH.",ar:"تلات ATP برضه من الـNADH."},
+{s:"atp",p:"4",q:"How much ATP comes from reaction 7, succinate thiokinase?",a:"1 ATP, by phosphorylation at substrate level.",ar:"واحد ATP بس، ومش من سلسلة التنفس."},
+{s:"atp",p:"4",q:"How much ATP comes from reaction 8, succinate dehydrogenase?",a:"2 ATP, from respiratory chain oxidation of FADH2.",ar:"اتنين ATP من الـFADH2."},
+{s:"atp",p:"4",q:"How much ATP comes from reaction 10, malate dehydrogenase?",a:"3 ATP, from respiratory chain oxidation of NADH.",ar:"تلات ATP من الـNADH."},
+{s:"atp",p:"4",q:"What is the net energy produced from one molecule of acetyl-CoA?",a:"12 ATP.",ar:"اللفة الواحدة من الدورة بتطلع 12 ATP."},
+{s:"atp",p:"5",q:"How much ATP does one molecule of pyruvate give when oxidized aerobically?",a:"15 ATP: 12 from the cycle + 3 from oxidation of the NADH produced by the pyruvate dehydrogenase reaction.",ar:"15 ATP = 12 من الدورة + 3 من NADH بتاع إنزيم البيروفات ديهيدروجيناز."},
+{s:"atp",p:"5",q:"How much ATP does aerobic oxidation of one molecule of glucose give?",a:"38 ATP: 8 ATP + 30 ATP from oxidation of the two molecules of pyruvate.",ar:"الجلوكوز كله بيدّي 38 ATP."}
+];
 
-var KEY="bioCards.v1";
-var st={known:{},unknown:{},sec:"all"};
-try{var raw=localStorage.getItem(KEY);if(raw){var o=JSON.parse(raw);if(o&&o.known)st.known=o.known;if(o&&o.unknown)st.unknown=o.unknown;if(o&&o.sec)st.sec=o.sec;}}catch(e){}
+var DECKS=[
+ {id:"p5",name:"الجزء ٥",title:"Carbohydrate Metabolism — Part 5",sub:"Biochemistry · Part 5 · General — 11 slides",note:"كل الكروت مأخوذة من ملف المحاضرة فقط (الجزء ٥ — 11 صفحة).",sections:P5_SECTIONS,cards:P5_CARDS},
+ {id:"p6",name:"الجزء ٦",title:"Krebs Cycle (TCA) — Part 6",sub:"Biochemistry · Part 6 · Krebs Cycle — 5 slides",note:"كل الكروت مأخوذة من ملف المحاضرة فقط (الجزء ٦ — 5 صفحات).",sections:P6_SECTIONS,cards:P6_CARDS}
+];
+DECKS.forEach(function(d){
+  d.sections.forEach(function(s){s.deck=d.id;});
+  d.cards.forEach(function(c,i){c.id=d.id+":"+i;});
+});
+
+var KEY="bioCards.v2",OLDKEY="bioCards.v1";
+var st={known:{},unknown:{},sec:{},last:""};
+function ensure(d){if(!st.known[d])st.known[d]={};if(!st.unknown[d])st.unknown[d]={};if(!st.sec[d])st.sec[d]="all";}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(st));}catch(e){}}
-CARDS.forEach(function(c,i){c.id=i;});
-if(!SECTIONS.some(function(s){return s.id===st.sec;})){st.sec="all";}
+function load(){
+  var raw=null;
+  try{raw=localStorage.getItem(KEY);}catch(e){}
+  if(raw){
+    try{var o=JSON.parse(raw);
+      if(o&&o.known)st.known=o.known;if(o&&o.unknown)st.unknown=o.unknown;
+      if(o&&o.sec)st.sec=o.sec;if(o&&o.last)st.last=o.last;
+    }catch(e){}
+  }else{
+    var old=null;
+    try{old=localStorage.getItem(OLDKEY);}catch(e){}
+    if(old){
+      try{
+        var o=JSON.parse(old),k={},u={};
+        if(o&&o.known)Object.keys(o.known).forEach(function(i){if(o.known[i])k["p5:"+i]=1;});
+        if(o&&o.unknown)Object.keys(o.unknown).forEach(function(i){if(o.unknown[i])u["p5:"+i]=1;});
+        st.known.p5=k;st.unknown.p5=u;st.sec.p5=(o&&o.sec)?o.sec:"all";
+      }catch(e){}
+    }
+  }
+  DECKS.forEach(function(d){ensure(d.id);});
+}
+load();
 
-var queue=[],pos=0,rep={},cur=null;
 var $=function(id){return document.getElementById(id);};
-var AR="٠١٢٣٤٥٦٧٨٩";
-function ar(n){return String(n);}
-function N(n){return "<bdi>"+ar(n)+"</bdi>";}
+function N(n){return "<bdi>"+String(n)+"</bdi>";}
 function LTR(t){return '<span dir="ltr" class="num">'+t+"</span>";}
-function pool(sec){return sec==="all"?CARDS.slice():CARDS.filter(function(c){return c.s===sec;});}
-function byId(id){return CARDS[id];}
+function deckById(id){for(var i=0;i<DECKS.length;i++){if(DECKS[i].id===id)return DECKS[i];}return null;}
+function secName(d,id){for(var i=0;i<d.sections.length;i++){if(d.sections[i].id===id)return d.sections[i].name;}return "";}
+function pool(d,sec){return sec==="all"?d.cards.slice():d.cards.filter(function(c){return c.s===sec;});}
+function byId(d,id){for(var i=0;i<d.cards.length;i++){if(d.cards[i].id===id)return d.cards[i];}return null;}
 function shuffle(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+function counts(d){
+  var k=0,u=0;
+  d.cards.forEach(function(c){if(st.known[d.id][c.id])k++;if(st.unknown[d.id][c.id])u++;});
+  return {k:k,u:u,total:d.cards.length};
+}
 
+/* ---------- home ---------- */
+function renderHome(){
+  var h="";
+  DECKS.forEach(function(d){
+    var c=counts(d),pct=c.total?Math.round(c.k/c.total*100):0;
+    h+='<button class="tile" type="button" data-deck="'+d.id+'">'+
+       '<div class="tName">'+d.name+'</div>'+
+       '<div class="tTitle">'+d.title+'</div>'+
+       '<div class="tSub">'+d.sub+'</div>'+
+       '<div class="tMeta"><span>عرفت '+N(c.k)+' من '+N(c.total)+'</span><span class="spacer"></span><span>'+LTR(pct+"%")+'</span></div>'+
+       '<div class="tBar"><i style="width:'+pct+'%"></i></div>'+
+       '</button>';
+  });
+  $("tiles").innerHTML=h;
+}
+function showHome(){
+  cur=null;queue=[];pos=0;
+  $("deck").classList.add("hidden");
+  $("home").classList.remove("hidden");
+  $("hTitle").textContent="فلاش كارد — Biochemistry";
+  $("hSub").textContent="Carbohydrate Metabolism · General";
+  renderHome();
+  window.scrollTo(0,0);
+}
+
+/* ---------- deck ---------- */
+var deck=null,queue=[],pos=0,rep={},cur=null;
+function openDeck(id){
+  deck=deckById(id);if(!deck)return;
+  ensure(deck.id);
+  if(!deck.sections.some(function(s){return s.id===st.sec[deck.id];}))st.sec[deck.id]="all";
+  st.last=deck.id;save();
+  $("home").classList.add("hidden");
+  $("deck").classList.remove("hidden");
+  $("hTitle").textContent=deck.title;
+  $("hSub").textContent=deck.sub;
+  $("deckNote").innerHTML=deck.note+'<br>رقم الصفحة مكتوب على ضهر كل كارت.<br><b>نور محمد</b>';
+  buildChips();syncChips();
+  clearDone();start(false);
+  window.scrollTo(0,0);
+}
 function buildChips(){
   var h='<button class="chip" data-sec="all" type="button">كل الأقسام</button>';
-  SECTIONS.forEach(function(s){h+='<button class="chip" data-sec="'+s.id+'" type="button">'+s.name+'</button>';});
+  deck.sections.forEach(function(s){h+='<button class="chip" data-sec="'+s.id+'" type="button">'+s.name+'</button>';});
   $("chips").innerHTML=h;
 }
 function syncChips(){
   var cs=$("chips").getElementsByClassName("chip");
-  for(var i=0;i<cs.length;i++){cs[i].className="chip"+(cs[i].getAttribute("data-sec")===st.sec?" on":"");}
+  for(var i=0;i<cs.length;i++){cs[i].className="chip"+(cs[i].getAttribute("data-sec")===st.sec[deck.id]?" on":"");}
 }
 function stats(){
-  var p=pool(st.sec),k=0;
-  p.forEach(function(c){if(st.known[c.id])k++;});
+  var p=pool(deck,st.sec[deck.id]),k=0;
+  p.forEach(function(c){if(st.known[deck.id][c.id])k++;});
   var pct=p.length?Math.round(k/p.length*100):0;
-  $("statTxt").innerHTML=LTR(ar(k)+" / "+ar(p.length))+" عرفتها";
-  $("statPct").innerHTML=LTR(ar(pct)+"%");
+  $("statTxt").innerHTML="عرفت "+N(k)+" من "+N(p.length);
+  $("statPct").innerHTML=LTR(pct+"%");
   $("barFill").style.width=pct+"%";
 }
 function start(onlyUnknown){
-  var p=pool(st.sec);
-  if(onlyUnknown){p=p.filter(function(c){return st.unknown[c.id];});}
-  else{p=p.filter(function(c){return !st.known[c.id];});}
+  var p=pool(deck,st.sec[deck.id]);
+  if(onlyUnknown){p=p.filter(function(c){return st.unknown[deck.id][c.id];});}
+  else{p=p.filter(function(c){return !st.known[deck.id][c.id];});}
   queue=shuffle(p.map(function(c){return c.id;}));
   pos=0;rep={};
   render();
 }
 function startAll(){
-  var p=pool(st.sec);
+  var p=pool(deck,st.sec[deck.id]);
   queue=shuffle(p.map(function(c){return c.id;}));
   pos=0;rep={};
   render();
@@ -250,8 +406,8 @@ function render(){
   stage.style.display="";
   $("markActs").style.display="";
   $("toolsRow").style.display="";
-  cur=byId(queue[pos]);
-  $("tagF").innerHTML=secName(cur.s)+" · "+LTR("ص "+cur.p);
+  cur=byId(deck,queue[pos]);
+  $("tagF").innerHTML=secName(deck,cur.s)+" · "+LTR("ص "+cur.p);
   $("qTxt").textContent=cur.q;
   $("aTxt").textContent=cur.a;
   $("arTxt").textContent=cur.ar;
@@ -259,10 +415,9 @@ function render(){
   $("card").className="card";
   $("countTxt").innerHTML="كارت "+N(pos+1)+" من "+N(queue.length);
 }
-function secName(id){for(var i=0;i<SECTIONS.length;i++){if(SECTIONS[i].id===id)return SECTIONS[i].name;}return "";}
 function finish(){
-  var p=pool(st.sec),k=0,u=0;
-  p.forEach(function(c){if(st.known[c.id])k++;if(st.unknown[c.id])u++;});
+  var p=pool(deck,st.sec[deck.id]),k=0,u=0;
+  p.forEach(function(c){if(st.known[deck.id][c.id])k++;if(st.unknown[deck.id][c.id])u++;});
   $("stage").style.display="none";
   $("markActs").style.display="none";
   $("toolsRow").style.display="none";
@@ -284,10 +439,11 @@ function clearDone(){
   $("stage").removeAttribute("data-done");
 }
 function mark(known){
-  if(!cur)return;
-  if(known){st.known[cur.id]=1;delete st.unknown[cur.id];}
+  if(!cur||!deck)return;
+  var k=st.known[deck.id],u=st.unknown[deck.id];
+  if(known){k[cur.id]=1;delete u[cur.id];}
   else{
-    st.unknown[cur.id]=1;delete st.known[cur.id];
+    u[cur.id]=1;delete k[cur.id];
     rep[cur.id]=(rep[cur.id]||0)+1;
     if(rep[cur.id]<=2)queue.push(cur.id);
   }
@@ -299,6 +455,7 @@ function mark(known){
 $("card").addEventListener("click",function(){$("card").classList.toggle("flipped");});
 $("btnKnow").addEventListener("click",function(){mark(true);});
 $("btnLater").addEventListener("click",function(){mark(false);});
+$("btnBack").addEventListener("click",showHome);
 $("btnShuffle").addEventListener("click",function(){
   if(pos>=queue.length)return;
   var rest=queue.slice(pos);
@@ -309,32 +466,37 @@ $("btnShuffle").addEventListener("click",function(){
 });
 $("btnRetry").addEventListener("click",function(){
   clearDone();
-  var p=pool(st.sec).filter(function(c){return st.unknown[c.id];});
+  var p=pool(deck,st.sec[deck.id]).filter(function(c){return st.unknown[deck.id][c.id];});
   if(!p.length){$("countTxt").textContent="مفيش كروت متعلّمة «لسه» في القسم ده — كلهم متعلمين عرفتها.";return;}
   start(true);
 });
 $("btnReset").addEventListener("click",function(){
-  if(!window.confirm("هتمسح كل التقدم المحفوظ وتبدأ من الأول. متأكد؟"))return;
-  st.known={};st.unknown={};save();
+  if(!window.confirm("هتمسح تقدمك في «"+deck.name+"» بس، والباقي هيفضل زي ما هو. متأكد؟"))return;
+  st.known[deck.id]={};st.unknown[deck.id]={};save();
   clearDone();
   start(false);
 });
 $("chips").addEventListener("click",function(e){
   var b=e.target.closest?e.target.closest(".chip"):null;
+  if(!b||!deck)return;
+  st.sec[deck.id]=b.getAttribute("data-sec");save();syncChips();clearDone();start(false);
+});
+$("tiles").addEventListener("click",function(e){
+  var b=e.target.closest?e.target.closest("[data-deck]"):null;
   if(!b)return;
-  st.sec=b.getAttribute("data-sec");save();syncChips();clearDone();start(false);
+  openDeck(b.getAttribute("data-deck"));
 });
 document.addEventListener("click",function(e){
   var b=e.target.closest?e.target.closest("[data-act]"):null;
-  if(!b)return;
+  if(!b||!deck)return;
   var a=b.getAttribute("data-act");
   clearDone();
   if(a==="retry")start(true);
   else if(a==="again")startAll();
-  else if(a==="all"){st.sec="all";save();syncChips();start(false);}
+  else if(a==="all"){st.sec[deck.id]="all";save();syncChips();start(false);}
 });
 
-buildChips();syncChips();start(false);
+showHome();
 </script>
 </body>
 </html>
