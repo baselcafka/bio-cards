@@ -4,78 +4,85 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#FFFCF5">
-<title>فلاش كارد — Carbohydrate Metabolism</title>
+<title>نور محمد — فلاش كارد Carbohydrate Metabolism</title>
 <style>
 :root{
-  --bg:#FFFCF5;--ink:#2C2A26;--muted:#857E72;--line:#F0E8D8;
-  --mint:#1FAF6B;--mint-soft:#E3F7EC;--amber:#E9A03A;--amber-soft:#FDF2DE;
-  --sky:#2F9FC4;--card:#FFFFFF;
+  --bg:#FFF6F8;--ink:#3F111D;--muted:#8B6B75;--line:#F4DAE2;
+  --maroon:#7A1F35;--maroon-dark:#5C1527;--pink:#E0638C;--pink-soft:#FCE7EE;
+  --card:#FFFFFF;
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;padding:0}
 body{
   font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Tahoma,"Helvetica Neue",Arial,sans-serif;
   background:
-    radial-gradient(900px 520px at 88% -12%,#E6F7EF 0%,transparent 62%),
-    radial-gradient(760px 460px at -8% 6%,#FFF1D8 0%,transparent 58%),
+    radial-gradient(900px 520px at 88% -12%,#FDE7EE 0%,transparent 62%),
+    radial-gradient(760px 460px at -8% 6%,#FCEFF2 0%,transparent 58%),
     var(--bg);
   color:var(--ink);min-height:100vh;direction:rtl;
   padding:14px 12px 30px;line-height:1.55;
 }
 .wrap{max-width:520px;margin:0 auto}
-h1{font-size:19px;margin:0 0 2px;letter-spacing:0}
-.sub{font-size:12.5px;color:var(--muted);margin:0 0 12px;direction:ltr;text-align:right}
-.stats{display:flex;align-items:center;gap:8px;margin:0 0 6px;font-size:13px;font-weight:600}
+.head{background:linear-gradient(135deg,#7A1F35 0%,#5C1527 100%);border-radius:20px;
+  padding:16px 16px 14px;margin:0 0 14px;box-shadow:0 10px 26px rgba(122,31,53,.22)}
+.brand{display:inline-block;font-size:12px;font-weight:800;color:#fff;background:rgba(255,255,255,.16);
+  border:1px solid rgba(255,255,255,.3);padding:5px 12px;border-radius:99px;margin:0 0 8px}
+h1{font-size:18.5px;margin:0 0 3px;letter-spacing:0;color:#fff;line-height:1.4}
+.sub{font-size:12px;color:#F6C6D4;margin:0;direction:ltr;text-align:right}
+.stats{display:flex;align-items:center;gap:8px;margin:0 0 6px;font-size:13px;font-weight:700;color:var(--maroon)}
 .stats .spacer{flex:1}
-.bar{height:10px;border-radius:99px;background:#EFE8DA;overflow:hidden;margin:0 0 12px}
+.bar{height:10px;border-radius:99px;background:#F7DFE7;overflow:hidden;margin:0 0 12px}
 .bar i{display:block;height:100%;width:0%;border-radius:99px;
-  background:linear-gradient(90deg,#2BC47C,#8FDC9F);transition:width .35s ease}
-.chips{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 10px;margin:0 -2px;
-  scrollbar-width:none}
+  background:linear-gradient(90deg,#E0638C,#F49BB8);transition:width .35s ease}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 10px;margin:0 -2px;scrollbar-width:none}
 .chips::-webkit-scrollbar{display:none}
-.chip{flex:0 0 auto;border:1.5px solid var(--line);background:#fff;color:var(--ink);
-  font:inherit;font-size:13px;font-weight:600;padding:9px 14px;border-radius:99px;cursor:pointer;
+.chip{flex:0 0 auto;border:1.5px solid var(--line);background:#fff;color:var(--maroon);
+  font:inherit;font-size:13px;font-weight:700;padding:9px 14px;border-radius:99px;cursor:pointer;
   white-space:nowrap;min-height:40px}
-.chip.on{background:var(--mint-soft);border-color:#9FE0BC;color:#127A4A}
+.chip.on{background:var(--pink);border-color:var(--pink);color:#fff}
 .stage{perspective:1400px;margin:6px 0 12px}
 .card{display:grid;transform-style:preserve-3d;transition:transform .45s cubic-bezier(.4,.2,.2,1);
   cursor:pointer;min-height:250px}
 .card.flipped{transform:rotateY(180deg)}
 .face{grid-area:1/1;backface-visibility:hidden;-webkit-backface-visibility:hidden;
   background:var(--card);border:1.5px solid var(--line);border-radius:22px;
-  padding:20px 18px;box-shadow:0 8px 24px rgba(120,105,80,.10);
+  padding:20px 18px;box-shadow:0 8px 24px rgba(122,31,53,.10);
   display:flex;flex-direction:column;justify-content:center;gap:10px;overflow:hidden}
-.back{transform:rotateY(180deg);background:linear-gradient(180deg,#FFFFFF,#FBFDFB)}
-.tag{align-self:flex-start;font-size:11px;font-weight:700;color:#127A4A;
-  background:var(--mint-soft);padding:4px 10px;border-radius:99px}
-.q{font-size:20px;font-weight:700;line-height:1.4;direction:ltr;text-align:left}
-.a{font-size:17px;font-weight:600;line-height:1.5;direction:ltr;text-align:left;color:#1D4F3A}
-.ar{font-size:14.5px;color:#5E594F;line-height:1.6}
-.pg{font-size:11.5px;color:var(--muted);font-weight:700;align-self:flex-start;
+.back{transform:rotateY(180deg)}
+.tag{align-self:flex-start;font-size:11px;font-weight:800;color:var(--maroon);
+  background:var(--pink-soft);border:1px solid #F7CBD9;padding:4px 10px;border-radius:99px}
+.q{font-size:20px;font-weight:800;line-height:1.4;direction:ltr;text-align:left;color:#33101A}
+.a{font-size:17px;font-weight:700;line-height:1.5;direction:ltr;text-align:left;color:#6E1A2E}
+.ar{font-size:14.5px;color:#6B4A54;line-height:1.6}
+.pg{font-size:11.5px;color:var(--muted);font-weight:800;align-self:flex-start;
   border-top:1px dashed var(--line);padding-top:6px;margin-top:2px}
 .hint{font-size:12px;color:var(--muted);text-align:center}
 .acts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 12px}
 .btn{border:none;font:inherit;font-weight:800;font-size:16px;padding:15px 10px;border-radius:16px;
   cursor:pointer;min-height:56px;transition:transform .08s ease}
 .btn:active{transform:scale(.97)}
-.btn.know{background:var(--mint);color:#fff;box-shadow:0 6px 16px rgba(31,175,107,.28)}
-.btn.later{background:var(--amber);color:#fff;box-shadow:0 6px 16px rgba(233,160,58,.26)}
-.btn.ghost{background:#fff;color:var(--ink);border:1.5px solid var(--line);
-  font-size:13.5px;font-weight:700;padding:12px 8px;min-height:46px;border-radius:14px}
+.btn.know{background:var(--maroon);color:#fff;box-shadow:0 6px 16px rgba(122,31,53,.28)}
+.btn.later{background:var(--pink);color:#fff;box-shadow:0 6px 16px rgba(224,99,140,.26)}
+.btn.ghost{background:#fff;color:var(--maroon);border:1.5px solid #F0C9D6;
+  font-size:13.5px;font-weight:800;padding:12px 8px;min-height:46px;border-radius:14px}
 .tools{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin:0 0 12px}
 .done{background:#fff;border:1.5px solid var(--line);border-radius:22px;padding:24px 18px;
-  text-align:center;box-shadow:0 8px 24px rgba(120,105,80,.10)}
-.done h2{margin:0 0 6px;font-size:20px}
+  text-align:center;box-shadow:0 8px 24px rgba(122,31,53,.10)}
+.done h2{margin:0 0 6px;font-size:20px;color:var(--maroon)}
 .done p{margin:0 0 14px;color:var(--muted);font-size:14px}
 .done .acts{grid-template-columns:1fr;margin:0}
 .note{font-size:11.5px;color:var(--muted);text-align:center;margin:14px 0 0;line-height:1.7}
+.note b{color:var(--maroon)}
 .count{font-size:12px;color:var(--muted);text-align:center;margin:0 0 8px}
 </style>
 </head>
 <body>
 <div class="wrap">
-  <h1>فلاش كارد — Carbohydrate Metabolism</h1>
-  <p class="sub">Biochemistry · Part 5 · General — 11 slides</p>
+  <header class="head">
+    <div class="brand">نور محمد</div>
+    <h1>فلاش كارد — Carbohydrate Metabolism</h1>
+    <p class="sub">Biochemistry · Part 5 · General — 11 slides</p>
+  </header>
 
   <div class="stats"><span id="statTxt">٠ / ٠</span><span class="spacer"></span><span id="statPct">٠٪</span></div>
   <div class="bar"><i id="barFill"></i></div>
@@ -110,7 +117,7 @@ h1{font-size:19px;margin:0 0 2px;letter-spacing:0}
     <button class="btn ghost" id="btnReset" type="button">مسح التقدم</button>
   </div>
 
-  <p class="note">كل الكروت مأخوذة من ملف المحاضرة فقط — Biochemistry, Carbohydrate Metabolism, Part 5 (General).<br>رقم الصفحة مكتوب على ضهر كل كارت.</p>
+  <p class="note">كل الكروت مأخوذة من ملف المحاضرة فقط — Biochemistry, Carbohydrate Metabolism, Part 5 (General).<br>رقم الصفحة مكتوب على ضهر كل كارت.<br><b>نور محمد</b></p>
 </div>
 <script>
 var SECTIONS=[
@@ -238,7 +245,7 @@ function render(){
   $("qTxt").textContent=cur.q;
   $("aTxt").textContent=cur.a;
   $("arTxt").textContent=cur.ar;
-  $("pgTxt").textContent="Slide "+cur.p;
+  $("pgTxt").textContent="ص "+cur.p;
   $("card").className="card";
   $("countTxt").textContent="كارت "+ar(pos+1)+" من "+ar(queue.length);
 }
