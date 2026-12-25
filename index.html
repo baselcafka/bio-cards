@@ -274,10 +274,159 @@ var P6_CARDS=[
 {s:"atp",p:"5",q:"How much ATP does one molecule of pyruvate give when oxidized aerobically?",a:"15 ATP: 12 from the cycle + 3 from oxidation of the NADH produced by the pyruvate dehydrogenase reaction.",ar:"15 ATP = 12 من الدورة + 3 من NADH بتاع إنزيم البيروفات ديهيدروجيناز."},
 {s:"atp",p:"5",q:"How much ATP does aerobic oxidation of one molecule of glucose give?",a:"38 ATP: 8 ATP + 30 ATP from oxidation of the two molecules of pyruvate.",ar:"الجلوكوز كله بيدّي 38 ATP."}
 ];
+var P3_SECTIONS=[
+ {id:"def",name:"التعريف والمكان والأهمية",pg:"2"},
+ {id:"enz",name:"الإنزيمات المفتاحية والمسار",pg:"2–3"},
+ {id:"sub",name:"ركائز الجلوكونيوجينيسيس",pg:"4–5"},
+ {id:"reg",name:"تنظيم الجلوكونيوجينيسيس",pg:"6"},
+ {id:"hmp",name:"مسار HMP — الخطوات",pg:"6–7"},
+ {id:"imp",name:"أهمية HMP ونقص G6PD",pg:"8"}
+];
+var P3_CARDS=[
+{s:"def",p:"2",q:"What is gluconeogenesis?",a:"Formation of glucose from non-carbohydrate sources, such as lactic acid, glycerol and amino acids.",ar:"تصنيع جلوكوز جديد من مصادر مش كربوهيدرات زي اللاكتات والجليسرول والأحماض الأمينية."},
+{s:"def",p:"2",q:"Where does gluconeogenesis mainly take place?",a:"Mainly in the liver (90%) and the kidneys (10%).",ar:"الكبد هو المكان الأساسي (90%) والكلى بتساهم بـ(10%)."},
+{s:"def",p:"2",q:"How many irreversible steps of glycolysis are there, and how are they reversed?",a:"There are three irreversible steps in glycolysis, and they are reversed by four key enzymes of gluconeogenesis.",ar:"تلات خطوات لا رجعية في الجلوكوز، وبتتعكس بأربع إنزيمات مفتاحية."},
+{s:"def",p:"2",q:"Name the four key enzymes of gluconeogenesis.",a:"1) Pyruvate carboxylase. 2) Phospho enol pyruvate carboxy kinase (PEPCK). 3) Fructose 1,6 diphosphatase. 4) Glucose-6-phosphatase.",ar:"الأربعة دول هم الإنزيمات الخاصة بالجلوكونيوجينيسيس (مش موجودة في الجلوكوز)."},
+{s:"def",p:"2",q:"Why is gluconeogenesis essential during prolonged fasting?",a:"It forms glucose from non-carbohydrate sources, which is essential for the brain, erythrocytes, retina, cornea and muscles.",ar:"في الصيام الطويل المخ وكريات الدم الحمراء والشبكية والقرنية والعضلات محتاجة الجلوكوز ده."},
+{s:"def",p:"2",q:"Which metabolic end products does gluconeogenesis scavenge?",a:"Lactate and glycerol.",ar:"بيستفيد من اللاكتات والجليسرول بدل ما يضيعوا."},
+{s:"def",p:"2",q:"Why do the mammary gland and adipose tissue need glucose?",a:"Glucose is necessary for production of lactose in the mammary gland and glycerol in adipose tissue.",ar:"الجلوكوز لازم لتصنيع اللاكتوز في الضرع والجليسرول في الأنسجة الدهنية."},
+
+{s:"enz",p:"3",q:"Which enzyme converts pyruvate to oxaloacetate, and where does it act?",a:"Pyruvate carboxylase, inside the mitochondrion; it needs CO2 and ATP (with Mg2+).",ar:"الإنزيم ده شغال جوه الميتوكوندريا ومحتاج ثاني أكسيد كربون وATP."},
+{s:"enz",p:"3",q:"How does oxaloacetate get out of the mitochondrion?",a:"It is converted to malate, which crosses the mitochondrial membrane, then malate is converted back to oxaloacetate in the cytosol.",ar:"بيتحول لمالات عشان يعدي غشاء الميتوكوندريا، وبعدين يرجع أوكسالوأسيتات في السيتوبلازم."},
+{s:"enz",p:"3",q:"Which enzyme converts oxaloacetate to phosphoenolpyruvate?",a:"Phosphoenolpyruvate carboxykinase (PEPCK): oxaloacetate + GTP gives PEP + GDP + CO2.",ar:"PEPCK بتحول الأوكسالوأسيتات لـPEP وبتستهلك GTP."},
+{s:"enz",p:"3",q:"Which enzyme reverses the phosphofructokinase-1 step of glycolysis?",a:"Fructose 1,6-bisphosphatase: fructose 1,6-bisphosphate gives fructose 6-phosphate.",ar:"الإنزيم ده بيرجع الفركتوز 1,6-بيسفوسفات لفركتوز 6-فوسفات."},
+{s:"enz",p:"3",q:"Which gluconeogenic enzyme is present in liver but absent in muscle, and why does that matter?",a:"Glucose-6-phosphatase. In the liver it removes the phosphate so free glucose can leave the cell to the blood; muscle lacks it, so muscle glycogen cannot supply blood glucose.",ar:"الكبد بس اللي عنده glucose-6-phosphatase، فالعضلة مش بتقدر تطلع جلوكوز للدم."},
+{s:"enz",p:"3",q:"Which three irreversible steps of glycolysis are bypassed on the way from pyruvate to glucose?",a:"The pyruvate kinase step (by pyruvate carboxylase then PEPCK), the phosphofructokinase-1 step (by fructose 1,6-bisphosphatase) and the hexokinase step (by glucose-6-phosphatase).",ar:"التلات خطوات اللي مش رجعية بتتعكس بالإنزيمات الأربعة."},
+{s:"enz",p:"3",q:"How does propionate enter the gluconeogenic pathway?",a:"Propionyl-CoA is converted to the TCA intermediate succinyl-CoA, which goes through the citric acid cycle to oxaloacetate.",ar:"البروبيونات بتدخل المسار عن طريق succinyl-CoA جوه دورة كريبس."},
+
+{s:"sub",p:"4",q:"What is the predominant source of carbon atoms for glucose synthesis by gluconeogenesis?",a:"Lactate.",ar:"اللاكتات هي المصدر الأساسي لذرات الكربون."},
+{s:"sub",p:"4",q:"How is lactate formed in skeletal muscle during anaerobic glycolysis?",a:"Pyruvate is reduced to lactate by lactate dehydrogenase (LDH).",ar:"في الجهد اللاهوائي البيروفات بيتحول لاكتات بإنزيم LDH."},
+{s:"sub",p:"4",q:"Describe the Cori cycle.",a:"Muscle releases lactate into the blood; the liver takes it up, converts it to glucose by gluconeogenesis, and returns glucose to the muscle.",ar:"العضلة بتطلع لاكتات للدم، والكبد بيحولها جلوكوز ويرجعه للعضلة تاني."},
+{s:"sub",p:"4",q:"What does glycerol need before it can enter gluconeogenesis?",a:"Phosphorylation to glycerol-3-phosphate by glycerol kinase (in liver and kidney), then dehydrogenation to dihydroxyacetone phosphate (DHAP) by glyceraldehyde-3-phosphate dehydrogenase (G3PDH).",ar:"الجليسرول بيتفوسفور بجليسرول كيناز في الكبد والكلى، وبعدين يتحول DHAP."},
+{s:"sub",p:"4",q:"Why can adipose tissue not use its stored glycerol for gluconeogenesis?",a:"Because adipose cells lack glycerol kinase, so the glycerol backbone of stored triacylglycerol cannot be phosphorylated there.",ar:"الخلايا الدهنية مفيهاش glycerol kinase، فمش بتقدر تستخدم الجليسرول اللي عندها."},
+{s:"sub",p:"4",q:"Why do adipose cells still need a basal level of glycolysis?",a:"To provide them with DHAP as an intermediate in the synthesis of triacylglycerols.",ar:"عشان توفر DHAP اللازم لتصنيع الدهون الثلاثية."},
+{s:"sub",p:"5",q:"How is propionate used in gluconeogenesis, and where does it matter quantitatively?",a:"Propionyl-CoA is converted to succinyl-CoA, a TCA intermediate; its utilization in gluconeogenesis has quantitative significance only in ruminants.",ar:"البروبيونات مهمة كمصدر للجلوكوز في الحيوانات المجترة بس."},
+{s:"sub",p:"5",q:"Which amino acids are glucogenic?",a:"All 20 amino acids, except leucine and lysine, can be degraded to TCA cycle intermediates.",ar:"كل الأحماض الأمينية ما عدا الليوسين والليسين."},
+{s:"sub",p:"5",q:"Which two amino acids are not glucogenic?",a:"Leucine and lysine.",ar:"الليوسين والليسين هما الاستثناءين الوحيدين."},
+
+{s:"reg",p:"6",q:"Which hormones induce the key enzymes of gluconeogenesis?",a:"Glucocorticoids, adrenalin and glucagon act as inducers.",ar:"الكورتيزونات والأدرينالين والجلوكاجون بيحفزوا الإنزيمات دي."},
+{s:"reg",p:"6",q:"Which hormone inhibits the key enzymes of gluconeogenesis?",a:"Insulin acts as an inhibitor for these enzymes.",ar:"الإنسولين هو اللي بيثبط إنزيمات الجلوكونيوجينيسيس."},
+{s:"reg",p:"6",q:"Why do glycolysis and gluconeogenesis have opposite controls?",a:"Because they are reciprocal to each other: all factors that stimulate glycolysis inhibit gluconeogenesis, and vice versa.",ar:"المسارين عكس بعض، فأي حاجة بتنشط الجلوكوز بتوقف تصنيع الجلوكوز."},
+{s:"reg",p:"6",q:"How does acetyl-CoA affect gluconeogenesis during starvation?",a:"It is an allosteric stimulator of pyruvate carboxylase.",ar:"الأسيتيل كوإيه بينشط إنزيم pyruvate carboxylase وقت الصيام."},
+{s:"reg",p:"6",q:"How do ATP and citrate affect fructose 1,6-diphosphatase?",a:"They act as allosteric stimulators of fructose 1,6-diphosphatase.",ar:"الـATP والسترات بينشطوا الإنزيم ده."},
+{s:"reg",p:"6",q:"How does fructose 2,6-diphosphate affect gluconeogenesis?",a:"It is an allosteric inhibitor of fructose 1,6-diphosphatase.",ar:"الفركتوز 2,6-بيسفوسفات بيثبط الإنزيم ده."},
+{s:"reg",p:"6",q:"How does substrate availability affect gluconeogenesis?",a:"The availability of gluconeogenic precursors, particularly glucogenic amino acids, acts as a stimulator of gluconeogenesis.",ar:"توفر الركائز وخصوصًا الأحماض الأمينية بينشط المسار."},
+{s:"reg",p:"6",q:"How do feeding and fasting affect gluconeogenesis?",a:"Feeding stimulates glycolysis and inhibits gluconeogenesis, while fasting produces the opposite effect.",ar:"الأكل بينشط الجلوكوز وبيوقف تصنيع الجلوكوز، والصيام بيعمل العكس."},
+
+{s:"hmp",p:"6",q:"What is the HMP shunt?",a:"The hexose monophosphate pathway (HMP-shunt), an alternative pathway for aerobic oxidation of glucose.",ar:"مسار بديل لأكسدة الجلوكوز بشكل هوائي."},
+{s:"hmp",p:"6",q:"How much ATP does the HMP shunt consume or produce?",a:"None; no ATP is consumed or produced in the cycle, and the reducing agent is NADP instead of NAD.",ar:"المسار ده مابيستهلكش ولا بينتج ATP، والعامل المختزل NADP مش NAD."},
+{s:"hmp",p:"6",q:"What is NADPH used for in the HMP shunt?",a:"For biosynthesis rather than for production of energy.",ar:"للتصنيع مش لإنتاج الطاقة."},
+{s:"hmp",p:"6",q:"Where are the enzymes of the HMP shunt located?",a:"In the cytosol of the cells, like the enzymes of glycolysis.",ar:"في السيتوبلازم زي إنزيمات الجلوكوز."},
+{s:"hmp",p:"6",q:"Which tissues are especially active in the HMP shunt?",a:"Liver, erythrocytes, lactating mammary gland, thyroid gland, adrenal gland, adipose tissues and cornea.",ar:"الكبد وكريات الدم الحمراء والضرع والغدة الدرقية والكظرية والدهون والقرنية."},
+{s:"hmp",p:"7",q:"What are the two phases of the HMP shunt?",a:"An oxidative irreversible phase and a non-oxidative reversible phase.",ar:"مرحلة أكسدة لا رجعية، ومرحلة غير أكسدية رجعية."},
+{s:"hmp",p:"7",q:"Which enzyme starts the oxidative phase of the HMP shunt?",a:"Glucose-6-phosphate dehydrogenase: glucose-6-phosphate gives 6-phosphogluconolactone, with NADP+ reduced to NADPH + H+.",ar:"G6PD هي أول إنزيم في المسار وبتنتج NADPH."},
+{s:"hmp",p:"7",q:"Which enzyme hydrolyzes 6-phosphogluconolactone?",a:"Gluconolactone hydrolase: 6-phosphogluconolactone + H2O gives 6-phosphogluconate.",ar:"الإنزيم ده بيفتح الحلقة بإضافة ماء."},
+{s:"hmp",p:"7",q:"Which enzyme produces ribulose-5-phosphate and CO2 in the HMP shunt?",a:"6-phosphogluconate dehydrogenase: 6-phosphogluconate gives ribulose-5-phosphate + CO2, with another NADPH + H+ formed.",ar:"الإنزيم ده بيطلع ثاني أكسيد كربون وNADPH كمان."},
+{s:"hmp",p:"7",q:"Which enzymes act on ribulose-5-phosphate in the non-oxidative phase?",a:"Isomerase gives ribose-5-phosphate, and epimerase gives xylulose-5-phosphate.",ar:"الأيزوميريز بيدي ريبوز 5-فوسفات، والإبيميريز بيدي زيلولوز 5-فوسفات."},
+{s:"hmp",p:"7",q:"Which coenzyme does transketolase need?",a:"Thiamine pyrophosphate (TPP).",ar:"إنزيم الترانزكيتوليز محتاج فيتامين B1 في صورة TPP."},
+{s:"hmp",p:"7",q:"How does the non-oxidative phase link back to glycolysis?",a:"Transketolase and transaldolase interconvert sedoheptulose-7-phosphate, erythrose-4-phosphate, fructose-6-phosphate and glyceraldehyde-3-phosphate, so the products re-enter glycolysis.",ar:"الترانزكيتوليز والترانزألدوليز بيرجعوا يطلعوا فركتوز 6-فوسفات وجليسرالدهيد 3-فوسفات."},
+
+{s:"imp",p:"8",q:"What are the four uses of NADPH from the HMP shunt?",a:"Fatty acid synthesis, cholesterol synthesis, amino acid synthesis (through glutamate dehydrogenase) and synthesis of some members of the vitamin B-complex (B1 and B6).",ar:"NADPH مطلوب لتصنيع الدهون والكوليسترول والأحماض الأمينية وبعض فيتامينات B."},
+{s:"imp",p:"8",q:"What are the pentoses of the HMP shunt used for?",a:"Nucleic acid synthesis (RNA and DNA), ATP synthesis, and coenzyme synthesis such as NAD and FAD.",ar:"الريبوز بيستخدم في تصنيع RNA وDNA والـATP والكوإنزيمات زي NAD وFAD."},
+{s:"imp",p:"8",q:"What are the three generators of NADPH + H+?",a:"The HMP shunt, cytoplasmic isocitrate dehydrogenase, and malic enzyme.",ar:"تلات مصادر: HMP shunt وإنزيم isocitrate dehydrogenase السيتوبلازمي وإنزيم الماليك."},
+{s:"imp",p:"8",q:"How does NADPH protect erythrocytes against hemolysis?",a:"NADPH + H+ reduces oxidized glutathione (G-S-S-G) inside the red cell into reduced glutathione (GSH), which is essential to break down any hydrogen peroxide formed inside the cell.",ar:"NADPH بيرجع الجلوتاثيون المختزل اللي بيكسر فوق أكسيد الهيدروجين."},
+{s:"imp",p:"8",q:"What happens in congenital glucose-6-phosphate dehydrogenase deficiency?",a:"There is deficiency of reduced glutathione, so red cells cannot be protected against H2O2; hemoglobin is oxidized into methemoglobin (Heinz bodies), causing a hemolytic disease called favism.",ar:"نقص G6PD بيقلل الجلوتاثيون، فالهيموجلوبين بيتأكسد ويعمل Heinz bodies ويحصل فافيزم."},
+{s:"imp",p:"8",q:"Which agents precipitate hemolysis in susceptible individuals?",a:"Oxidizing agents such as anti-malarial drugs, sulpha drugs, or fava beans.",ar:"أدوية الملاريا وأدوية السلفا والفول بيعملوا تكسير الدم في الناس دي."}
+];
+var P4_SECTIONS=[
+ {id:"gst",name:"الجليكوجين — التخزين والتركيب",pg:"2"},
+ {id:"gpath",name:"تصنيع وتكسير الجليكوجين",pg:"3"},
+ {id:"greg",name:"تنظيم استقلاب الجليكوجين",pg:"4"},
+ {id:"gsd",name:"أمراض تخزين الجليكوجين",pg:"5"},
+ {id:"gal",name:"استقلاب الجالاكتوز",pg:"6–7"},
+ {id:"gals",name:"الكلاسيكال جالاكتوسيميا",pg:"8"},
+ {id:"fru",name:"استقلاب الفركتوز",pg:"9–10"},
+ {id:"horm",name:"التحكم الهرموني في استقلاب الجلوكوز",pg:"11–12"}
+];
+var P4_CARDS=[
+{s:"gst",p:"2",q:"What does glycogen metabolism mean?",a:"Formation of glycogen in the cytoplasm of all body tissues, especially the liver and muscles.",ar:"تصنيع الجليكوجين في سيتوبلازم كل الأنسجة وخصوصًا الكبد والعضلات."},
+{s:"gst",p:"2",q:"What is glycogen in animals, and what corresponds to it in plants?",a:"Glycogen is the major storage form of carbohydrates in animals, corresponding to starch in plants.",ar:"الجليكوجين هو مخزن الكربوهيدرات في الحيوان، واللي يقابله في النبات هو النشا."},
+{s:"gst",p:"2",q:"For how long can body glycogen supply glucose during fasting?",a:"For about 18-24 hours.",ar:"مخزون الجليكوجين بيكفي من 18 لـ24 ساعة صيام."},
+{s:"gst",p:"2",q:"Why is glycogen the storage form of carbohydrate and not glucose?",a:"Because glycogen is water insoluble and not osmotically active, while glucose is osmotically active, can uptake a considerable amount of water and causes cell lysis.",ar:"الجليكوجين مش ذايب في الماء ومش نشط أسموزيًا، والجلوكوز بيسحب ماء ويعمل تحلل للخلية."},
+{s:"gst",p:"2",q:"Which glycosidic bonds are found in glycogen?",a:"Alpha (1-4) glycosidic bonds in the straight chains, and alpha (1-6) glycosidic bonds at the branch points.",ar:"روابط ألفا 1-4 في السلاسل المستقيمة وألفا 1-6 عند نقاط التفرع."},
+{s:"gst",p:"2",q:"How much glycogen is stored in liver and in muscle?",a:"About 80-110 g in the liver and about 400-500 g in muscle.",ar:"الكبد فيه حوالي 80-110 جم، والعضلات 400-500 جم."},
+
+{s:"gpath",p:"3",q:"Which two enzymes catalyze glycogen synthesis?",a:"Glycogen synthase and the branching enzyme.",ar:"إنزيم الجليكوجين سينثيز وإنزيم التفرع."},
+{s:"gpath",p:"3",q:"How is UDP-glucose formed?",a:"Glucose-1-phosphate + UTP gives UDP-glucose + PPi, catalyzed by UDPGlc pyrophosphorylase.",ar:"جلوكوز 1-فوسفات مع UTP بإنزيم UDPGlc pyrophosphorylase."},
+{s:"gpath",p:"3",q:"What is the minimum length of the chain added by the branching enzyme?",a:"A minimum length of 6 glucose residues.",ar:"أقل طول للفرع 6 وحدات جلوكوز."},
+{s:"gpath",p:"3",q:"What does glycogen phosphorylase do?",a:"It causes phosphorolytic breaking of 1-4 linkages of glycogen to yield glucose-1-phosphate.",ar:"بيكسر روابط 1-4 فوسفوروليتيك ويطلع جلوكوز 1-فوسفات."},
+{s:"gpath",p:"3",q:"What does glucan transferase do in glycogen breakdown?",a:"It transfers a trisaccharide unit from one branch to the other, exposing the 1-6 branch point.",ar:"بينقل وحدة تريساكاريد من فرع لفرع عشان يبان فرع 1-6."},
+{s:"gpath",p:"3",q:"What does the debranching enzyme do?",a:"It is necessary for hydrolytic splitting of the 1-6 linkages, giving free glucose.",ar:"بيفصل روابط 1-6 بالماء ويطلع جلوكوز حر."},
+{s:"gpath",p:"3",q:"Which enzyme converts glucose-1-phosphate to glucose-6-phosphate?",a:"Phosphoglucomutase, which needs Mg2+.",ar:"إنزيم الفوسفوجلوكوميوتيز ومحتاج مغنيسيوم."},
+{s:"gpath",p:"3",q:"Why can the liver release free glucose to the blood but muscle cannot?",a:"Because glucose-6-phosphatase, which removes the phosphate from glucose-6-phosphate, is present in the liver but not in the muscle.",ar:"إنزيم glucose-6-phosphatase موجود في الكبد ومش موجود في العضلة."},
+{s:"gpath",p:"3",q:"Which enzyme phosphorylates glucose in muscle, and which one in liver?",a:"Hexokinase in the muscle and glucokinase in the liver; both give glucose-6-phosphate using ATP and Mg2+.",ar:"هيكسوكينيز في العضلة وجلوكوكينيز في الكبد، وكلاهما بيدي جلوكوز 6-فوسفات."},
+{s:"gpath",p:"3",q:"What are the end products of glycogen breakdown in liver and in muscle?",a:"Glucose in the liver, and lactic acid in the muscle.",ar:"الكبد بيطلع جلوكوز، والعضلة بتطلع حمض لاكتيك."},
+
+{s:"greg",p:"4",q:"How is glycogen metabolism regulated in the well fed state?",a:"Glycogen synthase is allosterically activated by glucose-6-phosphate, while glycogen phosphorylase is allosterically inhibited by glucose-6-phosphate as well as ATP.",ar:"جلوكوز 6-فوسفات بينشط السينثيز ويثبط الفوسفوريلاز، والـATP كمان بيثبط الفوسفوريلاز."},
+{s:"greg",p:"4",q:"What are the effects of insulin on the liver?",a:"It stimulates glycogen formation and inhibits gluconeogenesis.",ar:"بيحفز تكوين الجليكوجين ويثبط الجلوكونيوجينيسيس."},
+{s:"greg",p:"4",q:"What are the effects of insulin on muscle and adipose tissue?",a:"In muscle it stimulates glucose uptake and glycogen formation; in adipose tissue it stimulates glucose uptake and fat storage. The net effect is lowering blood glucose.",ar:"في العضلة والدهون بيحفز دخول الجلوكوز وتخزينه، والنتيجة إن سكر الدم بيقل."},
+{s:"greg",p:"4",q:"What are the effects of glucagon on the liver?",a:"It stimulates glycogen breakdown to glucose and stimulates gluconeogenesis, so it raises blood glucose.",ar:"بيحفز تكسير الجليكوجين والجلوكونيوجينيسيس، فسكر الدم بيعلى."},
+{s:"greg",p:"4",q:"Through which second messenger do glucagon and epinephrine act?",a:"They raise cAMP, which activates protein kinase A; this phosphorylates glycogen synthase (inactivating it) and phosphorylase kinase (activating glycogen phosphorylase), so glycogen breakdown is stimulated.",ar:"عن طريق cAMP وبروتين كيناز A، فالسينثيز بيتوقف والفوسفوريلاز بيتنشط."},
+{s:"greg",p:"4",q:"Which cells secrete insulin and which secrete glucagon?",a:"Insulin comes from the beta cells of the pancreas and glucagon from the alpha cells.",ar:"الإنسولين من خلايا بيتا والجلوكاجون من خلايا ألفا في البنكرياس."},
+
+{s:"gsd",p:"5",q:"What are glycogen storage diseases?",a:"Inherited disorders characterized by deposition of an abnormal type and quantity of glycogen in the tissues; they are called glycogenoses, and some of them have benefited from liver transplantation.",ar:"أمراض وراثية بيترسب فيها جليكوجين غير طبيعي في الأنسجة، وبعضها بيتعالج بزرع كبد."},
+{s:"gsd",p:"5",q:"What is the enzyme defect and the main clue in Von Gierke disease (type I)?",a:"Glucose-6-phosphatase deficiency; the main clue is fasting hypoglycemia, hepatomegaly and increased lactate.",ar:"نقص جلوكوز 6-فوسفاتيز، والعلامات: نقص سكر صائم وتضخم كبد وارتفاع اللاكتات."},
+{s:"gsd",p:"5",q:"What is the enzyme defect and the main clue in Pompe disease (type II)?",a:"Lysosomal acid alpha-1,4-glucosidase deficiency; the main clue is cardiomegaly, hypotonia and early death.",ar:"نقص الإنزيم الليسوسومي، والعلامات: تضخم قلب وضعف عضلات وموت مبكر."},
+{s:"gsd",p:"5",q:"What is the enzyme defect and the main clue in Cori disease (type III)?",a:"Debranching enzyme deficiency; it looks like a milder Von Gierke disease with normal lactate.",ar:"نقص إنزيم التفريع، وبيشبه فون جيرك بس أخف واللاكتات طبيعية."},
+{s:"gsd",p:"5",q:"What is the enzyme defect and the main clue in Andersen disease (type IV)?",a:"Branching enzyme deficiency; the main clue is hepatosplenomegaly and cirrhosis.",ar:"نقص إنزيم التفرع، والعلامات: تضخم كبد وطحال وتليف."},
+{s:"gsd",p:"5",q:"What is the enzyme defect and the main clue in McArdle disease (type V)?",a:"Muscle glycogen phosphorylase deficiency; the main clue is muscle cramps and myoglobinuria.",ar:"نقص فوسفوريلاز الجليكوجين العضلي، والعلامات: تقلصات عضلية وميوجلوبين في البول."},
+{s:"gsd",p:"5",q:"What is the enzyme defect and the main clue in Hers disease (type VI)?",a:"Liver glycogen phosphorylase deficiency; the main clue is mild hypoglycemia and hepatomegaly.",ar:"نقص فوسفوريلاز الجليكوجين الكبدي، والعلامات: نقص سكر خفيف وتضخم كبد."},
+{s:"gsd",p:"5",q:"What is the mnemonic for glycogen storage diseases types I to VI?",a:"Very Poor Carbs Are Metabolized Horribly: Von Gierke, Pompe, Cori, Andersen, McArdle, Hers.",ar:"الجملة دي بترتب أنواع I لـVI: فون جيرك، بومبي، كوري، أندرسن، ماكاردل، هيرز."},
+
+{s:"gal",p:"6",q:"What is the source of galactose in the diet?",a:"It is found naturally in milk and dairy foods, and it combines with glucose to form the disaccharide lactose.",ar:"موجود طبيعي في اللبن ومنتجات الألبان، وبيتحد مع الجلوكوز ويكون اللاكتوز."},
+{s:"gal",p:"6",q:"What happens to lactose in a person with lactose tolerance?",a:"Lactase in the small intestine splits lactose into glucose and galactose, which are absorbed, so the stool is normal.",ar:"إنزيم اللاكتيز بيكسر اللاكتوز لجلوكوز وجالاكتوز ويتشافطوا، فالبراز يبقى طبيعي."},
+{s:"gal",p:"6",q:"What happens to lactose in lactose intolerance?",a:"There is no lactase, so lactose passes to the large intestine where bacterial fermentation produces gas and acids, causing diarrhea, bloating and flatulence.",ar:"مفيش لاكتيز، فاللاكتوز بيروح للقولون ويتخمر بكتيريًا ويعمل غازات وإسهال وانتفاخ."},
+{s:"gal",p:"6",q:"Is the entry of galactose into cells insulin dependent?",a:"No; like fructose, entry of galactose into cells is not insulin dependent.",ar:"لأ، زي الفركتوز دخول الجالاكتوز للخلايا مش محتاج إنسولين."},
+{s:"gal",p:"7",q:"Which enzyme phosphorylates galactose, and what does it produce?",a:"Galactokinase: galactose + ATP gives galactose-1-phosphate + ADP, with Mg2+ as cofactor.",ar:"إنزيم الجالاكتوكينيز بيضيف فوسفات للجالاكتوز ويكون جالاكتوز 1-فوسفات."},
+{s:"gal",p:"7",q:"Why must galactose-1-phosphate be converted to UDP-galactose?",a:"Because galactose-1-phosphate cannot enter the glycolytic pathway unless it is first converted to UDP-galactose.",ar:"لأنه مش بيدخل الجلوكوز إلا لما يتحول لـUDP-galactose الأول."},
+{s:"gal",p:"7",q:"Which enzyme converts galactose-1-phosphate to UDP-galactose?",a:"Galactose-1-phosphate uridyl transferase: galactose-1-phosphate + UDP-glucose gives UDP-galactose + glucose-1-phosphate.",ar:"إنزيم يوريديل ترانسفيريز بينقل اليوريديل من UDP-جلوكوز للجالاكتوز."},
+{s:"gal",p:"7",q:"Which enzyme interconverts UDP-galactose and UDP-glucose?",a:"UDP-glucose-4-epimerase, using NAD+.",ar:"إنزيم الإبيميريز بيحول الاتنين لبعض باستخدام NAD+."},
+{s:"gal",p:"7",q:"How is lactose synthesized in the mammary gland?",a:"Glucose gives glucose-6-phosphate, then glucose-1-phosphate, then UDP-glucose; UDP-glucose-4-epimerase makes UDP-galactose; galactosyltransferase with alpha-lactalbumin joins UDP-galactose and glucose to form lactose.",ar:"الجلوكوز بيتحول لـUDP-جلوكوز وبعدين UDP-جالاكتوز، وإنزيم الجالاكتوزيل ترانسفيريز مع ألفا لاكتالبومين بيعملوا لاكتوز."},
+
+{s:"gals",p:"8",q:"Which enzyme is missing in classical galactosemia?",a:"Galactose-1-phosphate uridyl transferase.",ar:"إنزيم الجالاكتوز 1-فوسفات يوريديل ترانسفيريز."},
+{s:"gals",p:"8",q:"What accumulates in classical galactosemia?",a:"Galactose-1-phosphate, and therefore galactose, accumulates in the cells.",ar:"جالاكتوز 1-فوسفات وبالتالي الجالاكتوز بيتراكموا في الخلايا."},
+{s:"gals",p:"8",q:"How does accumulated galactose damage the body in classical galactosemia?",a:"Galactose is reduced by aldose reductase in the eye and other body parts to galactitol, which accumulates and causes cataract, mental deterioration and liver failure.",ar:"الجلوكوز بيتحول لجالاكتيتول بالدول ريدكتيز، وده بيعمل كتاراكت وتدهور عقلي وفشل كبد."},
+{s:"gals",p:"8",q:"What happens if a galactosemic infant is given milk?",a:"Unmetabolized milk sugars build up and damage the liver, eyes, kidneys and brain, with jaundice, enlarged liver, cataracts, brain damage and kidney damage.",ar:"سكريات اللبن بتتراكم وتضر الكبد والعين والكلى والمخ، ويظهر صفراء وتضخم كبد وكتاراكت."},
+
+{s:"fru",p:"9",q:"How is fructose synthesized in the body from glucose?",a:"Aldose reductase reduces glucose to sorbitol; the enzyme is found in many tissues such as lens, retina, Schwann cells of peripheral nerves, kidney, placenta, red blood cells, and cells of ovaries and seminal vesicles.",ar:"إنزيم الدول ريدكتيز بيحول الجلوكوز لسوربيتول في العدسة والشبكية والأعصاب والكلى والمشيمة وكريات الدم الحمراء."},
+{s:"fru",p:"9",q:"What is the effect of hyperglycemia on aldose reductase?",a:"Hyperglycemia dramatically increases its activity and expression, forcing excess glucose into the polyol pathway; while it normally processes less than 3% of cellular glucose, high blood sugar can push more than 30% of glucose through it.",ar:"ارتفاع السكر بيزود نشاط الإنزيم جدًا، فبدل أقل من 3% من الجلوكوز ممكن يعدي أكتر من 30% في المسار."},
+{s:"fru",p:"9",q:"Which enzyme converts sorbitol to fructose?",a:"Sorbitol dehydrogenase, with NAD+ reduced to NADH + H+.",ar:"إنزيم سوربيتول ديهيدروجينيز بيحول السوربيتول لفركتوز."},
+{s:"fru",p:"10",q:"Is fructose metabolism dependent on insulin?",a:"No; fructose is metabolized without requiring insulin secretion and without increasing plasma glucose.",ar:"لأ، الفركتوز بيتأيض من غير إنسولين ومن غير ما يرفع سكر الدم."},
+{s:"fru",p:"10",q:"Which enzyme phosphorylates fructose in the liver?",a:"Fructokinase: fructose + ATP gives fructose-1-phosphate + ADP.",ar:"إنزيم الفركتوكينيز بيدي فركتوز 1-فوسفات."},
+{s:"fru",p:"10",q:"Which enzyme splits fructose-1-phosphate, and which aldolase is predominant in liver?",a:"Aldolase splits fructose-1-phosphate into glyceraldehyde and dihydroxyacetone phosphate; aldolase A is found in all tissues, whereas aldolase B is the predominant form in the liver.",ar:"الألدوليز بيفصل فركتوز 1-فوسفات، وألدوليز B هو السائد في الكبد."},
+{s:"fru",p:"10",q:"Which transport protein carries fructose and glucose into the cell?",a:"GLUT2.",ar:"بروتين النقل GLUT2 هو اللي بيدخل الفركتوز والجلوكوز."},
+{s:"fru",p:"10",q:"At which point does fructose enter glycolysis?",a:"As dihydroxyacetone phosphate and glyceraldehyde-3-phosphate, which are intermediate products of glycolysis.",ar:"بيدخل في صورة DHAP وجليسرالدهيد 3-فوسفات، وهم وسائط في الجلوكوز."},
+
+{s:"horm",p:"11",q:"Which cells secrete insulin, and what is its action?",a:"The beta cells of the pancreas; insulin is a hypoglycemic hormone.",ar:"خلايا بيتا في البنكرياس، والإنسولين هرمون بيقلل سكر الدم."},
+{s:"horm",p:"11",q:"How does insulin work at the molecular level?",a:"It stimulates dephosphorylation by activation of phosphatase enzyme, and stimulates transcription of some enzymes such as those of glycolysis while inhibiting others such as the enzymes of gluconeogenesis.",ar:"بينشط الفوسفاتيز (فوسفرة عكسية) وبينشط نسخ إنزيمات الجلوكوز ويثبط نسخ إنزيمات الجلوكونيوجينيسيس."},
+{s:"horm",p:"11",q:"How does insulin stimulate glucose uptake in extrahepatic and hepatic tissues?",a:"In extrahepatic tissues it stimulates glucose uptake through glucose transporters (GLUT1-12); in hepatic tissues it indirectly enhances the inward influx of glucose through stimulation of glucokinase.",ar:"في الأنسجة خارج الكبد بيحفز النواقل GLUT1-12، وفي الكبد بيحفز الجلوكوكينيز."},
+{s:"horm",p:"11",q:"How does insulin affect glycogen and fat?",a:"It stimulates glycogenesis by activating glycogen synthase and inhibits glycogenolysis by inhibiting phosphorylase; it stimulates lipogenesis in adipose tissue.",ar:"بيحفز تكوين الجليكوجين ويثبط تكسيره، وبيحفز تصنيع الدهون."},
+{s:"horm",p:"11",q:"How does insulin inhibit gluconeogenesis?",a:"Through inhibition of transcription of gluconeogenic enzymes, especially PEPCK.",ar:"بيثبط نسخ إنزيمات الجلوكونيوجينيسيس وخصوصًا PEPCK."},
+{s:"horm",p:"11",q:"What are the actions of epinephrine and norepinephrine?",a:"They are hyperglycemic hormones acting through cAMP on muscle and liver: they stimulate glycogenolysis (activating glycogen phosphorylase), inhibit glycogenesis (inhibiting glycogen synthase) and stimulate gluconeogenesis by stimulating PEPCK and glucose-6-phosphatase transcription.",ar:"هرمونات بتعلي السكر عن طريق cAMP، بتحفز تكسير الجليكوجين والجلوكونيوجينيسيس وتوقف تكوين الجليكوجين."},
+
+{s:"horm",p:"12",q:"Which cells secrete glucagon, and how does it act?",a:"The alpha cells of the pancreas; it has a hyperglycemic effect and acts by stimulation of synthesis of cAMP.",ar:"خلايا ألفا، وبيرفع سكر الدم عن طريق cAMP."},
+{s:"horm",p:"12",q:"How do the effects of glucagon differ from those of epinephrine?",a:"Glucagon has the same effects as epinephrine, except that its action is restricted to the liver.",ar:"نفس تأثير الأدرينالين بس تأثيره محصور على الكبد."},
+{s:"horm",p:"12",q:"What are the metabolic effects of glucocorticoids?",a:"They decrease glucose uptake by extrahepatic tissues, stimulate gluconeogenesis, and stimulate glycogenesis in the liver and glycogenolysis in the muscle.",ar:"بيقللوا دخول الجلوكوز للأنسجة، ويحفزوا الجلوكونيوجينيسيس، وتكوين الجليكوجين في الكبد وتكسيره في العضلة."},
+{s:"horm",p:"12",q:"How do thyroid hormones (T3 and T4) affect glucose metabolism?",a:"They are mild hyperglycemic hormones acting by stimulation of transcription through intranuclear receptors: they stimulate absorption of glucose from the small intestine, increase the sensitivity of tissues to epinephrine, and stimulate secretion of insulin so tissues increase uptake and oxidation of glucose.",ar:"بيرفعوا السكر بشكل خفيف: بيحفزوا امتصاص الجلوكوز من الأمعاء ويزودوا حساسية الأنسجة للأدرينالين ويحفزوا إفراز الإنسولين."},
+{s:"horm",p:"12",q:"How does growth hormone affect glucose metabolism?",a:"It is hyperglycemic and acts through cAMP: it decreases glucose uptake by tissues and inhibits glucokinase in the liver, so it inhibits glycolysis.",ar:"بيرفع السكر عن طريق cAMP، بيقلل دخول الجلوكوز للأنسجة ويثبط الجلوكوكينيز في الكبد."},
+{s:"horm",p:"12",q:"How does adrenocorticotrophic hormone (ACTH) raise blood glucose?",a:"It has a hyperglycemic effect, acting through stimulation of cAMP, and it works through glucocorticoids secretion.",ar:"بيرفع السكر عن طريق cAMP وبواسطة إفراز الجلوكوكورتيكويدات."}
+];
 
 var DECKS=[
  {id:"p5",name:"الجزء ٥",title:"Carbohydrate Metabolism — Part 5",sub:"Biochemistry · Part 5 · General — 11 slides",note:"كل الكروت مأخوذة من ملف المحاضرة فقط (الجزء ٥ — 11 صفحة).",sections:P5_SECTIONS,cards:P5_CARDS},
- {id:"p6",name:"الجزء ٦",title:"Krebs Cycle (TCA) — Part 6",sub:"Biochemistry · Part 6 · Krebs Cycle — 5 slides",note:"كل الكروت مأخوذة من ملف المحاضرة فقط (الجزء ٦ — 5 صفحات).",sections:P6_SECTIONS,cards:P6_CARDS}
+ {id:"p6",name:"الجزء ٦",title:"Krebs Cycle (TCA) — Part 6",sub:"Biochemistry · Part 6 · Krebs Cycle — 5 slides",note:"كل الكروت مأخوذة من ملف المحاضرة فقط (الجزء ٦ — 5 صفحات).",sections:P6_SECTIONS,cards:P6_CARDS},
+ {id:"p3",name:"بايو ٣",title:"Gluconeogenesis & HMP Shunt — Part 7",sub:"Biochemistry · Part 7 · Carbohydrate Metabolism — 8 slides",note:"كل الكروت مأخوذة من ملف المحاضرة فقط (بايو ٣ — 8 صفحات).",sections:P3_SECTIONS,cards:P3_CARDS},
+ {id:"p4",name:"بايو ٤",title:"Glycogen Metabolism & Galactose/Fructose — Part 8",sub:"Biochemistry · Part 8 · Carbohydrate Metabolism — 12 slides",note:"كل الكروت مأخوذة من ملف المحاضرة فقط (بايو ٤ — 12 صفحة).",sections:P4_SECTIONS,cards:P4_CARDS}
 ];
 DECKS.forEach(function(d){
   d.sections.forEach(function(s){s.deck=d.id;});
