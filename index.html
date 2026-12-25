@@ -111,7 +111,7 @@ h1{font-size:18.5px;margin:0 0 3px;letter-spacing:0;color:#fff;line-height:1.4}
     <button class="btn later" id="btnLater" type="button">لسه ↻</button>
   </div>
 
-  <div class="tools">
+  <div class="tools" id="toolsRow">
     <button class="btn ghost" id="btnShuffle" type="button">خلط الكروت</button>
     <button class="btn ghost" id="btnRetry" type="button">اللي مش عارفها</button>
     <button class="btn ghost" id="btnReset" type="button">مسح التقدم</button>
@@ -234,12 +234,19 @@ function start(onlyUnknown){
   pos=0;rep={};
   render();
 }
+function startAll(){
+  var p=pool(st.sec);
+  queue=shuffle(p.map(function(c){return c.id;}));
+  pos=0;rep={};
+  render();
+}
 function render(){
   stats();
   var stage=$("stage");
   if(pos>=queue.length){finish();return;}
   stage.style.display="";
   $("markActs").style.display="";
+  $("toolsRow").style.display="";
   cur=byId(queue[pos]);
   $("tagF").textContent=secName(cur.s)+" · ص "+cur.p;
   $("qTxt").textContent=cur.q;
@@ -255,10 +262,11 @@ function finish(){
   p.forEach(function(c){if(st.known[c.id])k++;if(st.unknown[c.id])u++;});
   $("stage").style.display="none";
   $("markActs").style.display="none";
+  $("toolsRow").style.display="none";
   $("countTxt").textContent="";
   var box=document.createElement("div");
   box.className="done";
-  box.innerHTML='<h2>خلصت الجلسة 🎉</h2><p>عرفت '+ar(k)+' كارت من '+ar(p.length)+' في القسم ده'+(u?'، وفاضل '+ar(u)+' محتاجين مراجعة':'')+'.</p>'+
+  box.innerHTML='<h2>خلصت الجلسة 🎉</h2><p>عرفت '+ar(k)+' كروت من '+ar(p.length)+' في القسم ده'+(u?'، وفاضل '+ar(u)+' محتاجين مراجعة':'')+'.</p>'+
    '<div class="acts">'+
    (u?'<button class="btn later" data-act="retry" type="button">راجع اللي مش عارفها ('+ar(u)+')</button>':'')+
    '<button class="btn know" data-act="again" type="button">ابدأ من جديد</button>'+
@@ -319,7 +327,7 @@ document.addEventListener("click",function(e){
   var a=b.getAttribute("data-act");
   clearDone();
   if(a==="retry")start(true);
-  else if(a==="again")start(false);
+  else if(a==="again")startAll();
   else if(a==="all"){st.sec="all";save();syncChips();start(false);}
 });
 
