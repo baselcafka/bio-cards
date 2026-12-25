@@ -225,7 +225,7 @@ function stats(){
   var p=pool(st.sec),k=0;
   p.forEach(function(c){if(st.known[c.id])k++;});
   var pct=p.length?Math.round(k/p.length*100):0;
-  $("statTxt").innerHTML=N(k)+" / "+N(p.length)+" عرفتها";
+  $("statTxt").innerHTML=LTR(ar(k)+" / "+ar(p.length))+" عرفتها";
   $("statPct").innerHTML=LTR(ar(pct)+"%");
   $("barFill").style.width=pct+"%";
 }
