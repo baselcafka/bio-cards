@@ -74,6 +74,7 @@ h1{font-size:18.5px;margin:0 0 3px;letter-spacing:0;color:#fff;line-height:1.4}
 .note{font-size:11.5px;color:var(--muted);text-align:center;margin:14px 0 0;line-height:1.7}
 .note b{color:var(--maroon)}
 .count{font-size:12px;color:var(--muted);text-align:center;margin:0 0 8px}
+bdi,.num{unicode-bidi:isolate}
 </style>
 </head>
 <body>
@@ -178,8 +179,8 @@ var CARDS=[
 {s:"fer",p:"٨",q:"Hexokinase vs glucokinase: effect of glucagon and fasting?",a:"Hexokinase: no effect. Glucokinase: decreases the rate.",ar:"الصيام والجلوكاجون بيقللوا سرعة الجلوكوكيناز."},
 {s:"fer",p:"٨",q:"Why is glucokinase called the glucose sensor?",a:"Its activity varies according to glucose concentration, while hexokinase is at Vmax at fasting glucose concentration. Glucokinase has a higher Km and a higher Vmax than hexokinase.",ar:"بيحس بمستوى السكر في الدم ويتحرك على حسابه."},
 {s:"rl",p:"٩",q:"Why do mature red blood cells depend on glycolysis?",a:"They do not possess a nucleus or cytoplasmic subcellular structures such as microsomes or mitochondria. 90% of their energy is obtained from glycolysis.",ar:"مفيش فيها نواة ولا ميتوكوندريا."},
-{s:"rl",p:"٩",q:"In erythrocytes, glycolysis always terminates in what?",a:"In lactate, even under aerobic conditions.",ar:"حتى لو فيه أكسجين، بينتهي لاكتات."},
-{s:"rl",p:"٩",q:"What is the net ATP production in erythrocytes when glycolysis takes this route?",a:"There is no production of ATP (net energy is zero).",ar:"صافي الطاقة صفر."},
+{s:"rl",p:"٩",q:"What is the end product of glycolysis in erythrocytes, and does oxygen change it?",a:"The end product is always lactate. Glycolysis in erythrocytes always terminates in lactate, even under aerobic conditions.",ar:"حتى لو فيه أكسجين، تحلل السكر في كرات الدم الحمراء بينتهي لاكتات دايمًا."},
+{s:"rl",p:"٩",q:"What is the net ATP production of glycolysis in erythrocytes?",a:"There is no net production of ATP in erythrocytes by this route; the net energy is zero.",ar:"صافي الطاقة في كرات الدم الحمراء صفر."},
 {s:"rl",p:"٩",q:"What are the two importances of the R-L cycle?",a:"1) It dissipates (wastes) the excess energy not needed by RBCs. 2) It produces 2,3 BPG, which decreases the affinity of hemoglobin to oxygen.",ar:"بيصرف الطاقة الزيادة، وبيقلل ارتباط الهيموجلوبين بالأكسجين."},
 {s:"rl",p:"٩",q:"Which two enzymes make and remove 2,3 BPG?",a:"2,3-bisphosphoglycerate mutase makes it from 1,3-BPG; 2,3-bisphosphoglycerate phosphatase converts it to 3-phosphoglycerate.",ar:"إنزيم يبنيه وإنزيم تاني يشيله."},
 {s:"ctl",p:"١٠",q:"Which enzyme is the pacemaker of glycolysis?",a:"Phosphofructokinase.",ar:"الإنزيم اللي بيحدد سرعة المسار كله."},
@@ -205,6 +206,8 @@ var queue=[],pos=0,rep={},cur=null;
 var $=function(id){return document.getElementById(id);};
 var AR="٠١٢٣٤٥٦٧٨٩";
 function ar(n){return String(n).replace(/[0-9]/g,function(d){return AR[+d];});}
+function N(n){return "<bdi>"+ar(n)+"</bdi>";}
+function LTR(t){return '<span dir="ltr" class="num">'+t+"</span>";}
 function pool(sec){return sec==="all"?CARDS.slice():CARDS.filter(function(c){return c.s===sec;});}
 function byId(id){return CARDS[id];}
 function shuffle(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
@@ -222,8 +225,8 @@ function stats(){
   var p=pool(st.sec),k=0;
   p.forEach(function(c){if(st.known[c.id])k++;});
   var pct=p.length?Math.round(k/p.length*100):0;
-  $("statTxt").textContent=ar(k)+" / "+ar(p.length)+" عرفتها";
-  $("statPct").textContent=ar(pct)+"٪";
+  $("statTxt").innerHTML=N(k)+" / "+N(p.length)+" عرفتها";
+  $("statPct").innerHTML=LTR(ar(pct)+"٪");
   $("barFill").style.width=pct+"%";
 }
 function start(onlyUnknown){
@@ -248,13 +251,13 @@ function render(){
   $("markActs").style.display="";
   $("toolsRow").style.display="";
   cur=byId(queue[pos]);
-  $("tagF").textContent=secName(cur.s)+" · ص "+cur.p;
+  $("tagF").innerHTML=secName(cur.s)+" · "+LTR("ص "+cur.p);
   $("qTxt").textContent=cur.q;
   $("aTxt").textContent=cur.a;
   $("arTxt").textContent=cur.ar;
-  $("pgTxt").textContent="ص "+cur.p;
+  $("pgTxt").innerHTML=LTR("ص "+cur.p);
   $("card").className="card";
-  $("countTxt").textContent="كارت "+ar(pos+1)+" من "+ar(queue.length);
+  $("countTxt").innerHTML="كارت "+N(pos+1)+" من "+N(queue.length);
 }
 function secName(id){for(var i=0;i<SECTIONS.length;i++){if(SECTIONS[i].id===id)return SECTIONS[i].name;}return "";}
 function finish(){
@@ -266,9 +269,9 @@ function finish(){
   $("countTxt").textContent="";
   var box=document.createElement("div");
   box.className="done";
-  box.innerHTML='<h2>خلصت الجلسة 🎉</h2><p>عرفت '+ar(k)+' كروت من '+ar(p.length)+' في القسم ده'+(u?'، وفاضل '+ar(u)+' محتاجين مراجعة':'')+'.</p>'+
+  box.innerHTML='<h2>خلصت الجلسة 🎉</h2><p>عرفت '+N(k)+' كروت من '+N(p.length)+' في القسم ده'+(u?'، وفاضل '+N(u)+' محتاجين مراجعة':'')+'.</p>'+
    '<div class="acts">'+
-   (u?'<button class="btn later" data-act="retry" type="button">راجع اللي مش عارفها ('+ar(u)+')</button>':'')+
+   (u?'<button class="btn later" data-act="retry" type="button">راجع اللي مش عارفها ('+N(u)+')</button>':'')+
    '<button class="btn know" data-act="again" type="button">ابدأ من جديد</button>'+
    '<button class="btn ghost" data-act="all" type="button">شوف كل الأقسام</button>'+
    '</div>';
