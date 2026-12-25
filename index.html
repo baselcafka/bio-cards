@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#FFFCF5">
+<title>فلاش كارد — Carbohydrate Metabolism</title>
+<style>
+:root{
+  --bg:#FFFCF5;--ink:#2C2A26;--muted:#857E72;--line:#F0E8D8;
+  --mint:#1FAF6B;--mint-soft:#E3F7EC;--amber:#E9A03A;--amber-soft:#FDF2DE;
+  --sky:#2F9FC4;--card:#FFFFFF;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Tahoma,"Helvetica Neue",Arial,sans-serif;
+  background:
+    radial-gradient(900px 520px at 88% -12%,#E6F7EF 0%,transparent 62%),
+    radial-gradient(760px 460px at -8% 6%,#FFF1D8 0%,transparent 58%),
+    var(--bg);
+  color:var(--ink);min-height:100vh;direction:rtl;
+  padding:14px 12px 30px;line-height:1.55;
+}
+.wrap{max-width:520px;margin:0 auto}
+h1{font-size:19px;margin:0 0 2px;letter-spacing:0}
+.sub{font-size:12.5px;color:var(--muted);margin:0 0 12px;direction:ltr;text-align:right}
+.stats{display:flex;align-items:center;gap:8px;margin:0 0 6px;font-size:13px;font-weight:600}
+.stats .spacer{flex:1}
+.bar{height:10px;border-radius:99px;background:#EFE8DA;overflow:hidden;margin:0 0 12px}
+.bar i{display:block;height:100%;width:0%;border-radius:99px;
+  background:linear-gradient(90deg,#2BC47C,#8FDC9F);transition:width .35s ease}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 10px;margin:0 -2px;
+  scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:0 0 auto;border:1.5px solid var(--line);background:#fff;color:var(--ink);
+  font:inherit;font-size:13px;font-weight:600;padding:9px 14px;border-radius:99px;cursor:pointer;
+  white-space:nowrap;min-height:40px}
+.chip.on{background:var(--mint-soft);border-color:#9FE0BC;color:#127A4A}
+.stage{perspective:1400px;margin:6px 0 12px}
+.card{display:grid;transform-style:preserve-3d;transition:transform .45s cubic-bezier(.4,.2,.2,1);
+  cursor:pointer;min-height:250px}
+.card.flipped{transform:rotateY(180deg)}
+.face{grid-area:1/1;backface-visibility:hidden;-webkit-backface-visibility:hidden;
+  background:var(--card);border:1.5px solid var(--line);border-radius:22px;
+  padding:20px 18px;box-shadow:0 8px 24px rgba(120,105,80,.10);
+  display:flex;flex-direction:column;justify-content:center;gap:10px;overflow:hidden}
+.back{transform:rotateY(180deg);background:linear-gradient(180deg,#FFFFFF,#FBFDFB)}
+.tag{align-self:flex-start;font-size:11px;font-weight:700;color:#127A4A;
+  background:var(--mint-soft);padding:4px 10px;border-radius:99px}
+.q{font-size:20px;font-weight:700;line-height:1.4;direction:ltr;text-align:left}
+.a{font-size:17px;font-weight:600;line-height:1.5;direction:ltr;text-align:left;color:#1D4F3A}
+.ar{font-size:14.5px;color:#5E594F;line-height:1.6}
+.pg{font-size:11.5px;color:var(--muted);font-weight:700;align-self:flex-start;
+  border-top:1px dashed var(--line);padding-top:6px;margin-top:2px}
+.hint{font-size:12px;color:var(--muted);text-align:center}
+.acts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 12px}
+.btn{border:none;font:inherit;font-weight:800;font-size:16px;padding:15px 10px;border-radius:16px;
+  cursor:pointer;min-height:56px;transition:transform .08s ease}
+.btn:active{transform:scale(.97)}
+.btn.know{background:var(--mint);color:#fff;box-shadow:0 6px 16px rgba(31,175,107,.28)}
+.btn.later{background:var(--amber);color:#fff;box-shadow:0 6px 16px rgba(233,160,58,.26)}
+.btn.ghost{background:#fff;color:var(--ink);border:1.5px solid var(--line);
+  font-size:13.5px;font-weight:700;padding:12px 8px;min-height:46px;border-radius:14px}
+.tools{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin:0 0 12px}
+.done{background:#fff;border:1.5px solid var(--line);border-radius:22px;padding:24px 18px;
+  text-align:center;box-shadow:0 8px 24px rgba(120,105,80,.10)}
+.done h2{margin:0 0 6px;font-size:20px}
+.done p{margin:0 0 14px;color:var(--muted);font-size:14px}
+.done .acts{grid-template-columns:1fr;margin:0}
+.note{font-size:11.5px;color:var(--muted);text-align:center;margin:14px 0 0;line-height:1.7}
+.count{font-size:12px;color:var(--muted);text-align:center;margin:0 0 8px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>فلاش كارد — Carbohydrate Metabolism</h1>
+  <p class="sub">Biochemistry · Part 5 · General — 11 slides</p>
+
+  <div class="stats"><span id="statTxt">٠ / ٠</span><span class="spacer"></span><span id="statPct">٠٪</span></div>
+  <div class="bar"><i id="barFill"></i></div>
+
+  <div class="chips" id="chips"></div>
+
+  <div class="stage" id="stage">
+    <div class="card" id="card">
+      <div class="face front">
+        <div class="tag" id="tagF">—</div>
+        <div class="q" id="qTxt"></div>
+        <div class="hint">اضغط الكارت تشوف الإجابة</div>
+      </div>
+      <div class="face back">
+        <div class="a" id="aTxt"></div>
+        <div class="ar" id="arTxt"></div>
+        <div class="pg" id="pgTxt"></div>
+      </div>
+    </div>
+  </div>
+
+  <p class="count" id="countTxt"></p>
+
+  <div class="acts" id="markActs">
+    <button class="btn know" id="btnKnow" type="button">عرفتها ✓</button>
+    <button class="btn later" id="btnLater" type="button">لسه ↻</button>
+  </div>
+
+  <div class="tools">
+    <button class="btn ghost" id="btnShuffle" type="button">خلط الكروت</button>
+    <button class="btn ghost" id="btnRetry" type="button">اللي مش عارفها</button>
+    <button class="btn ghost" id="btnReset" type="button">مسح التقدم</button>
+  </div>
+
+  <p class="note">كل الكروت مأخوذة من ملف المحاضرة فقط — Biochemistry, Carbohydrate Metabolism, Part 5 (General).<br>رقم الصفحة مكتوب على ضهر كل كارت.</p>
+</div>
+<script>
+var SECTIONS=[
+ {id:"dig",name:"هضم الكربوهيدرات",pg:"٢"},
+ {id:"abs",name:"امتصاص السكريات",pg:"٣"},
+ {id:"gly",name:"تحلل السكر — الأساسيات",pg:"٤"},
+ {id:"stp",name:"خطوات تحلل السكر",pg:"٥–٦"},
+ {id:"enr",name:"الطاقة والتنفس",pg:"٧"},
+ {id:"fer",name:"التخمر والجلوكوكيناز",pg:"٨"},
+ {id:"rl",name:"دورة رابابورت-لوبيرينج",pg:"٩"},
+ {id:"ctl",name:"التحكم في تحلل السكر",pg:"١٠"},
+ {id:"pyr",name:"أكسدة البيروفات",pg:"١١"}
+];
+var CARDS=[
+{s:"dig",p:"٢",q:"Which enzyme digests starch in the mouth, and what is it also called?",a:"Salivary amylase, also called ptyalin.",ar:"إنزيم الأميليز اللعابي هو اللي يبدأ هضم النشا في الفم."},
+{s:"dig",p:"٢",q:"Which bond does salivary amylase hydrolyze?",a:"The α-1,4-glycosidic linkages.",ar:"الرابط اللي بيوصل وحدات الجلوكوز في النشا والجليكوجين."},
+{s:"dig",p:"٢",q:"Why does salivary amylase act for only 2-3 minutes in the stomach?",a:"Because the pH of the stomach is unsuitable (pH is 1-2). It acts only at the pH of saliva (6.8).",ar:"حمض المعدة بيوقف شغل الإنزيم بسرعة."},
+{s:"dig",p:"٢",q:"Which carbohydrates does pancreatic amylase act on?",a:"Starch, glycogen and dextrin which escape digestion in the mouth.",ar:"بيكمل على اللي مااتهضمش في الفم."},
+{s:"dig",p:"٢",q:"Maltose is hydrolyzed by which enzyme, and into what?",a:"By maltase, into two molecules of glucose.",ar:"المالتوز بيطلع منه جزيئتين جلوكوز."},
+{s:"dig",p:"٢",q:"Lactose is hydrolyzed by which enzyme, and into what?",a:"By lactase, into glucose and galactose.",ar:"سكر اللبن بيطلع جلوكوز وجالاكتوز."},
+{s:"dig",p:"٢",q:"Sucrose is hydrolyzed by which enzyme, and into what?",a:"By sucrase, into glucose and fructose.",ar:"سكر المائدة بيطلع جلوكوز وفركتوز."},
+{s:"dig",p:"٢",q:"What are the final products of carbohydrate digestion?",a:"Monosaccharides: glucose, fructose, galactose, mannose and pentoses.",ar:"الهضم بينتهي بسكريات أحادية."},
+{s:"abs",p:"٣",q:"What are the two mechanisms of monosaccharide absorption?",a:"Passive diffusion and active transport.",ar:"امتصاص السكريات الأحادية بيحصل بطريقتين."},
+{s:"abs",p:"٣",q:"On what does passive diffusion depend, and does it need energy?",a:"It depends on the concentration gradient of sugar, and no energy is required.",ar:"بيمشي مع فرق التركيز من غير أي طاقة."},
+{s:"abs",p:"٣",q:"Which transporter takes glucose into the intestinal cell, and what does it bind?",a:"SGLT-1, a sodium-dependent glucose transporter. It binds both Na+ and glucose at separate sites.",ar:"ناقل بياخد الصوديوم والجلوكوز مع بعض."},
+{s:"abs",p:"٣",q:"How does SGLT-1 carry glucose against its concentration gradient?",a:"Na+ is transported down its concentration gradient, and at the same time causes the transporter to carry glucose against its concentration gradient.",ar:"نزول الصوديوم مع فرق تركيزه هو اللي بيسحب الجلوكوز لجوه."},
+{s:"abs",p:"٣",q:"Where does the free energy for this active transport come from?",a:"From hydrolysis of ATP linked to the Na+-K+ pump.",ar:"الطاقة جاية من تكسير ATP المرتبط بمضخة الصوديوم-بوتاسيوم."},
+{s:"abs",p:"٣",q:"How do the three monosaccharides leave the cell into the blood?",a:"Across the basolateral membrane through GLUT-2, another facilitated diffusion transporter.",ar:"بيخرجوا للدم من الناحية التانية للناقل GLUT-2."},
+{s:"gly",p:"٤",q:"What is the other name of glycolysis?",a:"Embeden Meyerhof's pathway.",ar:"ده الاسم التاني لتحلل السكر."},
+{s:"gly",p:"٤",q:"Why is glycolysis called a unique pathway?",a:"It can utilize oxygen if available (aerobic) or function in total absence of oxygen (anaerobic).",ar:"بيشتغل بالأكسجين ومن غيره."},
+{s:"gly",p:"٤",q:"Where does glycolysis take place?",a:"In the cytoplasm of all tissue cells.",ar:"في السيتوبلازم بتاع كل خلايا الأنسجة."},
+{s:"gly",p:"٤",q:"How much of the energy of red blood cells comes from glycolysis?",a:"About 90%.",ar:"كرات الدم الحمراء بتاخد أغلب طاقتها من تحلل السكر."},
+{s:"gly",p:"٤",q:"Which tissues depend on glycolysis because they lack mitochondria and have a limited blood supply?",a:"Cornea, lens and retina.",ar:"أنسجة العين: القرنية والعدسة والشبكية."},
+{s:"gly",p:"٤",q:"Glycolysis connects which two types of metabolism?",a:"Glucose and lipids.",ar:"بيربط بين تمثيل السكر والدهون."},
+{s:"stp",p:"٥–٦",q:"First step of glycolysis: which enzyme, and what is formed?",a:"Glucose → glucose 6-phosphate, by hexokinase (glucokinase). It uses ATP and needs Mg2+.",ar:"أول خطوة بتحتاج ATP وماغنسيوم."},
+{s:"stp",p:"٥–٦",q:"Second step of glycolysis: which enzyme?",a:"Phosphohexose isomerase (phosphoglucose isomerase): glucose 6-phosphate → fructose 6-phosphate.",ar:"مجرد تحويل في الشكل من غير استهلاك طاقة."},
+{s:"stp",p:"٥–٦",q:"Third step of glycolysis: which enzyme, and what is formed?",a:"Phosphofructokinase: fructose 6-phosphate → fructose 1,6-bisphosphate, using ATP and Mg2+.",ar:"تاني ATP بيتصرف في الخطوة دي."},
+{s:"stp",p:"٥–٦",q:"Fourth step of glycolysis: which enzyme splits the six-carbon sugar?",a:"Aldolase: fructose 1,6-bisphosphate → glyceraldehyde 3-phosphate + dihydroxyacetone phosphate.",ar:"السكر السداسي بيتقسم لجزيئين ثلاثيين."},
+{s:"stp",p:"٥–٦",q:"Which enzyme converts dihydroxyacetone phosphate to glyceraldehyde 3-phosphate?",a:"Triose phosphate isomerase (phosphotriose isomerase).",ar:"بيحوّل الشكل التاني للشكل اللي هيكمل المسار."},
+{s:"stp",p:"٥–٦",q:"Which enzyme produces NADH in glycolysis?",a:"Glyceraldehyde-3-phosphate dehydrogenase: glyceraldehyde 3-phosphate → 1,3-bisphosphoglycerate, with 2 NAD+ + 2 Pi → 2 NADH + 2H+.",ar:"هنا بيتكوّن NADH."},
+{s:"stp",p:"٥–٦",q:"Which enzyme makes the first ATP of the payoff phase?",a:"Phosphoglycerate kinase: 1,3-bisphosphoglycerate → 3-phosphoglycerate, with 2 ADP → 2 ATP and Mg2+.",ar:"أول ATP مكسب في المسار."},
+{s:"stp",p:"٥–٦",q:"Which enzyme releases water in glycolysis?",a:"Enolase: 2-phosphoglycerate → phosphoenolpyruvate, releasing H2O.",ar:"الخطوة اللي بيتطرد فيها ماء."},
+{s:"stp",p:"٥–٦",q:"Which enzyme makes the second ATP of the payoff phase?",a:"Pyruvate kinase: phosphoenolpyruvate → pyruvate, with 2 ADP → 2 ATP and Mg2+.",ar:"آخر خطوة بتطلع ATP."},
+{s:"stp",p:"٥–٦",q:"Which two steps of glycolysis produce ATP?",a:"Step 7 (phosphoglycerate kinase) and step 10 (pyruvate kinase).",ar:"خطوتين بس في المسار بيكسبوا ATP."},
+{s:"stp",p:"٦",q:"In anaerobiosis, which enzyme converts pyruvate to lactate?",a:"Lactate dehydrogenase, with NADH + H+ → NAD+.",ar:"في غياب الأكسجين البيروفات بيتحول لاكتات."},
+{s:"enr",p:"٧",q:"What is the net output of glycolysis per molecule of glucose?",a:"Glucose + 2 ATP → 2 molecules of pyruvate + 2 NADH + H+ + 2 ATP.",ar:"صافي المكسب جزيئين ATP وجزيئين NADH."},
+{s:"enr",p:"٧",q:"Why is the total aerobic yield of glycolysis 8 ATP?",a:"2 ATP net from glycolysis + 2 NADH × 3 ATP = 6 ATP through the respiratory chain.",ar:"الـNADH بيتحول لطاقة في سلسلة التنفس."},
+{s:"enr",p:"٧",q:"What is the net ATP of anaerobic respiration?",a:"Net 2 ATP.",ar:"من غير أكسجين المكسب ٢ ATP بس."},
+{s:"enr",p:"٧",q:"In plants and yeast, pyruvate is converted to what?",a:"Alcoholic fermentation: ethyl alcohol + CO2.",ar:"في النبات والخميرة بيتحول كحول إيثيلي وثاني أكسيد كربون."},
+{s:"enr",p:"٧",q:"In humans and animals, pyruvate is converted to what?",a:"Lactic acid fermentation: lactate.",ar:"في الإنسان والحيوان بيتحول لاكتات."},
+{s:"fer",p:"٨",q:"Which enzyme converts pyruvate to acetaldehyde in alcoholic fermentation?",a:"Pyruvate decarboxylase, which releases 2 CO2.",ar:"بينزع ثاني أكسيد الكربون من البيروفات."},
+{s:"fer",p:"٨",q:"Which enzyme converts acetaldehyde to ethanol?",a:"Ethanol dehydrogenase, with 2 NADH → 2 NAD+.",ar:"الخطوة اللي بتكوّن الكحول."},
+{s:"fer",p:"٨",q:"Hexokinase vs glucokinase: site?",a:"Hexokinase: all tissues except liver. Glucokinase: only in liver.",ar:"الجلوكوكيناز موجود في الكبد بس."},
+{s:"fer",p:"٨",q:"Hexokinase vs glucokinase: substrate specificity?",a:"Hexokinase: all monosaccharides. Glucokinase: glucose only.",ar:"الجلوكوكيناز بيشتغل على الجلوكوز لوحده."},
+{s:"fer",p:"٨",q:"Hexokinase vs glucokinase: Km and affinity for glucose?",a:"Hexokinase: low Km, high affinity. Glucokinase: high Km, low affinity.",ar:"الجلوكوكيناز بيدخل اللعب لما الجلوكوز يعلى."},
+{s:"fer",p:"٨",q:"Hexokinase vs glucokinase: inhibition?",a:"Hexokinase is inhibited by glucose-6-phosphate. Glucokinase is inhibited by fructose 6-phosphate.",ar:"كل إنزيم بيتثبط بناتج مختلف."},
+{s:"fer",p:"٨",q:"Hexokinase vs glucokinase: effect of insulin?",a:"Hexokinase: no effect. Glucokinase: increases the rate.",ar:"الأنسولين بيحرّك الجلوكوكيناز بس."},
+{s:"fer",p:"٨",q:"Hexokinase vs glucokinase: effect of glucagon and fasting?",a:"Hexokinase: no effect. Glucokinase: decreases the rate.",ar:"الصيام والجلوكاجون بيقللوا سرعة الجلوكوكيناز."},
+{s:"fer",p:"٨",q:"Why is glucokinase called the glucose sensor?",a:"Its activity varies according to glucose concentration, while hexokinase is at Vmax at fasting glucose concentration. Glucokinase has a higher Km and a higher Vmax than hexokinase.",ar:"بيحس بمستوى السكر في الدم ويتحرك على حسابه."},
+{s:"rl",p:"٩",q:"Why do mature red blood cells depend on glycolysis?",a:"They do not possess a nucleus or cytoplasmic subcellular structures such as microsomes or mitochondria. 90% of their energy is obtained from glycolysis.",ar:"مفيش فيها نواة ولا ميتوكوندريا."},
+{s:"rl",p:"٩",q:"In erythrocytes, glycolysis always terminates in what?",a:"In lactate, even under aerobic conditions.",ar:"حتى لو فيه أكسجين، بينتهي لاكتات."},
+{s:"rl",p:"٩",q:"What is the net ATP production in erythrocytes when glycolysis takes this route?",a:"There is no production of ATP (net energy is zero).",ar:"صافي الطاقة صفر."},
+{s:"rl",p:"٩",q:"What are the two importances of the R-L cycle?",a:"1) It dissipates (wastes) the excess energy not needed by RBCs. 2) It produces 2,3 BPG, which decreases the affinity of hemoglobin to oxygen.",ar:"بيصرف الطاقة الزيادة، وبيقلل ارتباط الهيموجلوبين بالأكسجين."},
+{s:"rl",p:"٩",q:"Which two enzymes make and remove 2,3 BPG?",a:"2,3-bisphosphoglycerate mutase makes it from 1,3-BPG; 2,3-bisphosphoglycerate phosphatase converts it to 3-phosphoglycerate.",ar:"إنزيم يبنيه وإنزيم تاني يشيله."},
+{s:"ctl",p:"١٠",q:"Which enzyme is the pacemaker of glycolysis?",a:"Phosphofructokinase.",ar:"الإنزيم اللي بيحدد سرعة المسار كله."},
+{s:"ctl",p:"١٠",q:"What activates and what inhibits phosphofructokinase?",a:"Activated by F2,6BP and AMP; inhibited by ATP and citrate.",ar:"بتتنشط بـF2,6BP وAMP، وبتتوقف بـATP والسترات."},
+{s:"ctl",p:"١٠",q:"What activates and what inhibits pyruvate kinase?",a:"Activated by F2,6BP and AMP; inhibited by ATP, acetyl CoA and alanine.",ar:"نفس نمط التحكم تقريبًا."},
+{s:"ctl",p:"١٠",q:"What inhibits hexokinase?",a:"Glucose-6-phosphate (G6P).",ar:"ناتج الخطوة الأولى بيرجع يثبط الإنزيم."},
+{s:"ctl",p:"١٠",q:"How does phosphorylation-dephosphorylation control these enzymes?",a:"Dephosphorylation (high insulin and low glucagon) activates the enzyme; phosphorylation (glucagon and starvation) inactivates it.",ar:"الأنسولين بينشّط، والصيام بيوقف."},
+{s:"pyr",p:"١١",q:"Where and in how many steps does oxidative decarboxylation of α-keto acids occur?",a:"In the mitochondria of animal cells, in five successive steps.",ar:"جوه الميتوكوندريا وفي خمس خطوات متتالية."},
+{s:"pyr",p:"١١",q:"Which five coenzymes does oxidative decarboxylation need?",a:"TPP, CoA-SH, NAD, FAD and lipoic acid.",ar:"خمس مساعدات إنزيمية بيلزم وجودها."},
+{s:"pyr",p:"١١",q:"What are the products of the pyruvate dehydrogenase reaction?",a:"Acetyl-CoA, CO2 and NADH.",ar:"الناتج أسيتيل كوإيه وثاني أكسيد كربون وNADH."},
+{s:"pyr",p:"١١",q:"What are the allosteric inhibitors of pyruvate dehydrogenase?",a:"Acetyl-CoA, ATP and NADH, the products of oxidation of pyruvic acid.",ar:"نواتج التفاعل نفسه بتوقف الإنزيم."},
+{s:"pyr",p:"١١",q:"How does covalent modification regulate the pyruvate dehydrogenase complex?",a:"The phosphorylated complex is inactive until a specific phosphatase activated by insulin removes the phosphate group from the serine residue (dephosphorylation).",ar:"الفوسفات بيوقفه، والأنسولين بيشيله فيرجع يشتغل."}
+];
+
+var KEY="bioCards.v1";
+var st={known:{},unknown:{},sec:"all"};
+try{var raw=localStorage.getItem(KEY);if(raw){var o=JSON.parse(raw);if(o&&o.known)st.known=o.known;if(o&&o.unknown)st.unknown=o.unknown;if(o&&o.sec)st.sec=o.sec;}}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(st));}catch(e){}}
+CARDS.forEach(function(c,i){c.id=i;});
+if(!SECTIONS.some(function(s){return s.id===st.sec;})){st.sec="all";}
+
+var queue=[],pos=0,rep={},cur=null;
+var $=function(id){return document.getElementById(id);};
+var AR="٠١٢٣٤٥٦٧٨٩";
+function ar(n){return String(n).replace(/[0-9]/g,function(d){return AR[+d];});}
+function pool(sec){return sec==="all"?CARDS.slice():CARDS.filter(function(c){return c.s===sec;});}
+function byId(id){return CARDS[id];}
+function shuffle(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+
+function buildChips(){
+  var h='<button class="chip" data-sec="all" type="button">كل الأقسام</button>';
+  SECTIONS.forEach(function(s){h+='<button class="chip" data-sec="'+s.id+'" type="button">'+s.name+'</button>';});
+  $("chips").innerHTML=h;
+}
+function syncChips(){
+  var cs=$("chips").getElementsByClassName("chip");
+  for(var i=0;i<cs.length;i++){cs[i].className="chip"+(cs[i].getAttribute("data-sec")===st.sec?" on":"");}
+}
+function stats(){
+  var p=pool(st.sec),k=0;
+  p.forEach(function(c){if(st.known[c.id])k++;});
+  var pct=p.length?Math.round(k/p.length*100):0;
+  $("statTxt").textContent=ar(k)+" / "+ar(p.length)+" عرفتها";
+  $("statPct").textContent=ar(pct)+"٪";
+  $("barFill").style.width=pct+"%";
+}
+function start(onlyUnknown){
+  var p=pool(st.sec);
+  if(onlyUnknown){p=p.filter(function(c){return st.unknown[c.id];});}
+  else{p=p.filter(function(c){return !st.known[c.id];});}
+  queue=shuffle(p.map(function(c){return c.id;}));
+  pos=0;rep={};
+  render();
+}
+function render(){
+  stats();
+  var stage=$("stage");
+  if(pos>=queue.length){finish();return;}
+  stage.style.display="";
+  $("markActs").style.display="";
+  cur=byId(queue[pos]);
+  $("tagF").textContent=secName(cur.s)+" · ص "+cur.p;
+  $("qTxt").textContent=cur.q;
+  $("aTxt").textContent=cur.a;
+  $("arTxt").textContent=cur.ar;
+  $("pgTxt").textContent="Slide "+cur.p;
+  $("card").className="card";
+  $("countTxt").textContent="كارت "+ar(pos+1)+" من "+ar(queue.length);
+}
+function secName(id){for(var i=0;i<SECTIONS.length;i++){if(SECTIONS[i].id===id)return SECTIONS[i].name;}return "";}
+function finish(){
+  var p=pool(st.sec),k=0,u=0;
+  p.forEach(function(c){if(st.known[c.id])k++;if(st.unknown[c.id])u++;});
+  $("stage").style.display="none";
+  $("markActs").style.display="none";
+  $("countTxt").textContent="";
+  var box=document.createElement("div");
+  box.className="done";
+  box.innerHTML='<h2>خلصت الجلسة 🎉</h2><p>عرفت '+ar(k)+' كارت من '+ar(p.length)+' في القسم ده'+(u?'، وفاضل '+ar(u)+' محتاجين مراجعة':'')+'.</p>'+
+   '<div class="acts">'+
+   (u?'<button class="btn later" data-act="retry" type="button">راجع اللي مش عارفها ('+ar(u)+')</button>':'')+
+   '<button class="btn know" data-act="again" type="button">ابدأ من جديد</button>'+
+   '<button class="btn ghost" data-act="all" type="button">شوف كل الأقسام</button>'+
+   '</div>';
+  $("stage").parentNode.insertBefore(box, $("stage").nextSibling);
+  $("stage").setAttribute("data-done","1");
+}
+function clearDone(){
+  var d=document.getElementsByClassName("done");
+  while(d.length){d[0].parentNode.removeChild(d[0]);}
+  $("stage").removeAttribute("data-done");
+}
+function mark(known){
+  if(!cur)return;
+  if(known){st.known[cur.id]=1;delete st.unknown[cur.id];}
+  else{
+    st.unknown[cur.id]=1;delete st.known[cur.id];
+    rep[cur.id]=(rep[cur.id]||0)+1;
+    if(rep[cur.id]<=2)queue.push(cur.id);
+  }
+  save();
+  pos++;cur=null;
+  render();
+}
+
+$("card").addEventListener("click",function(){$("card").classList.toggle("flipped");});
+$("btnKnow").addEventListener("click",function(){mark(true);});
+$("btnLater").addEventListener("click",function(){mark(false);});
+$("btnShuffle").addEventListener("click",function(){
+  if(pos>=queue.length)return;
+  var rest=queue.slice(pos);
+  shuffle(rest);
+  queue=queue.slice(0,pos).concat(rest);
+  if(queue[pos]===(cur&&cur.id)){queue.push(queue.splice(pos,1)[0]);}
+  render();
+});
+$("btnRetry").addEventListener("click",function(){
+  clearDone();
+  var p=pool(st.sec).filter(function(c){return st.unknown[c.id];});
+  if(!p.length){$("countTxt").textContent="مفيش كروت متعلّمة «لسه» في القسم ده — كلهم متعلمين عرفتها.";return;}
+  start(true);
+});
+$("btnReset").addEventListener("click",function(){
+  if(!window.confirm("هتمسح كل التقدم المحفوظ وتبدأ من الأول. متأكد؟"))return;
+  st.known={};st.unknown={};save();
+  clearDone();
+  start(false);
+});
+$("chips").addEventListener("click",function(e){
+  var b=e.target.closest?e.target.closest(".chip"):null;
+  if(!b)return;
+  st.sec=b.getAttribute("data-sec");save();syncChips();clearDone();start(false);
+});
+document.addEventListener("click",function(e){
+  var b=e.target.closest?e.target.closest("[data-act]"):null;
+  if(!b)return;
+  var a=b.getAttribute("data-act");
+  clearDone();
+  if(a==="retry")start(true);
+  else if(a==="again")start(false);
+  else if(a==="all"){st.sec="all";save();syncChips();start(false);}
+});
+
+buildChips();syncChips();start(false);
+</script>
+</body>
+</html>
